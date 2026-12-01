@@ -30,8 +30,8 @@
     if (opened) return; opened = true;
     play();
     env.classList.add("open");
-    setTimeout(function(){ intro.classList.add("gone"); body.classList.remove("locked"); $(".hero").classList.add("show"); }, 2300);
-    setTimeout(function(){ body.classList.add("ready-ui"); }, 3200);
+    setTimeout(function(){ intro.classList.add("gone"); body.classList.remove("locked"); $(".hero").classList.add("show"); }, 1500);
+    setTimeout(function(){ body.classList.add("ready-ui"); }, 2300);
   }
   $(".seal").addEventListener("click", openEnv);
   window.__stage = function(n){ // used for previews
@@ -73,28 +73,4 @@
     });
   }
 
-  /* ---- RSVP ---- */
-  var modal = $(".modal");
-  $$("[data-rsvp]").forEach(function(b){ b.addEventListener("click", function(){ modal.classList.add("on"); }); });
-  $(".x").addEventListener("click", function(){ modal.classList.remove("on"); });
-  modal.addEventListener("click", function(e){ if(e.target===modal) modal.classList.remove("on"); });
-  var form = $("#rsvpForm");
-  form.addEventListener("submit", function(e){
-    e.preventDefault();
-    var fd = new FormData(form);
-    var evs = fd.getAll("events");
-    var data = { name: fd.get("name"), phone: fd.get("phone")||"", attending: fd.get("attending"),
-      events: evs.join(", "), guests: fd.get("guests")||"", link: S.group, time: new Date().toISOString() };
-    if (!data.name){ return; }
-    var done = function(){ form.style.display="none"; $(".thanks").classList.add("on"); };
-    if (S.rsvpUrl){
-      fetch(S.rsvpUrl, {method:"POST", mode:"no-cors", headers:{"Content-Type":"text/plain"}, body: JSON.stringify(data)}).then(done, done);
-    } else {
-      var msg = "RSVP – Syed Zeeshan Haider's wedding%0AName: "+encodeURIComponent(data.name)+
-        "%0A"+encodeURIComponent(data.attending)+(data.events?"%0AEvents: "+encodeURIComponent(data.events):"")+
-        (data.guests?"%0AGuests: "+encodeURIComponent(data.guests):"");
-      var a = document.createElement("a"); a.href = "https://wa.me/"+S.wa+"?text="+msg; a.target="_blank"; a.rel="noopener"; document.body.appendChild(a); a.click(); a.remove();
-      done();
-    }
-  });
 })();

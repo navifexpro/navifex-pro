@@ -26,17 +26,17 @@ a{color:inherit}
 
 /* ---------- INTRO ---------- */
 #intro{position:fixed;inset:0;z-index:50;overflow:hidden;background:var(--dark)}
-#intro.gone{opacity:0;visibility:hidden;transition:opacity 1.2s ease,visibility 0s 1.2s}
+#intro.gone{opacity:0;visibility:hidden;transition:opacity .8s ease,visibility 0s .8s}
 .env{position:absolute;inset:0;perspective:1600px}
 .env .base{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,var(--velvet2) 0%,var(--velvet) 45%,var(--dark) 100%)}
 .env svg.lines{position:absolute;inset:0;width:100%;height:100%}
 .flap{position:absolute;left:0;right:0;top:0;height:52%;transform-origin:50% 0;clip-path:polygon(0 0,100% 0,50% 100%);
- background:linear-gradient(180deg,var(--velvet2),var(--velvet));transition:transform 1.3s cubic-bezier(.6,.05,.25,1);z-index:3;backface-visibility:hidden}
+ background:linear-gradient(180deg,var(--velvet2),var(--velvet));transition:transform .9s cubic-bezier(.6,.05,.25,1);z-index:3;backface-visibility:hidden}
 .flap:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(0,0,0,.25))}
-.side{position:absolute;top:0;bottom:0;width:50.5%;transition:transform 1.4s cubic-bezier(.6,.05,.25,1) .35s;z-index:2}
+.side{position:absolute;top:0;bottom:0;width:50.5%;transition:transform 1s cubic-bezier(.6,.05,.25,1) .2s;z-index:2}
 .side.l{left:0;clip-path:polygon(0 0,100% 50%,0 100%);background:linear-gradient(90deg,var(--velvet),var(--velvet2))}
 .side.r{right:0;clip-path:polygon(100% 0,0 50%,100% 100%);background:linear-gradient(270deg,var(--velvet),var(--velvet2))}
-.bottom{position:absolute;left:0;right:0;bottom:0;height:52%;clip-path:polygon(50% 0,100% 100%,0 100%);background:linear-gradient(0deg,var(--velvet),var(--velvet2));transition:transform 1.4s cubic-bezier(.6,.05,.25,1) .35s;z-index:2}
+.bottom{position:absolute;left:0;right:0;bottom:0;height:52%;clip-path:polygon(50% 0,100% 100%,0 100%);background:linear-gradient(0deg,var(--velvet),var(--velvet2));transition:transform 1s cubic-bezier(.6,.05,.25,1) .2s;z-index:2}
 .side:after,.bottom:after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,rgba(255,255,255,.05),rgba(0,0,0,.2))}
 .flora{position:absolute;inset:0;width:100%;height:100%;z-index:4;opacity:.0;transition:opacity 1.6s ease;pointer-events:none}
 .env.ready .flora{opacity:.55}
@@ -52,7 +52,7 @@ a{color:inherit}
 .invited .caps{font-size:11px;letter-spacing:.45em;opacity:.8;margin-top:10px}
 @keyframes breathe{0%,100%{opacity:.45}50%{opacity:1}}
 .burst{position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;z-index:5;opacity:0;
- background:radial-gradient(circle,#fff8e6 0%,#ffe2a0 25%,rgba(255,196,96,.55) 45%,rgba(255,170,60,0) 70%);transition:transform 2.4s cubic-bezier(.5,0,.3,1) .9s,opacity .8s ease .8s}
+ background:radial-gradient(circle,#fff8e6 0%,#ffe2a0 25%,rgba(255,196,96,.55) 45%,rgba(255,170,60,0) 70%);transition:transform 1.3s cubic-bezier(.5,0,.3,1) .25s,opacity .5s ease .2s}
 .env.open .burst{opacity:1;transform:scale(60)}
 .env.open .flap{transform:rotateX(178deg)}
 .env.open .side.l{transform:translateX(-102%)}
@@ -218,3 +218,19 @@ footer a{color:var(--gold2);text-decoration:none;border-bottom:1px solid rgba(23
 
 @media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important;animation:none!important}}
 .env.open .hint{animation:none;opacity:0}
+
+/* v2 review changes */
+.st{opacity:var(--o);animation:tw 5s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes tw{0%,100%{opacity:calc(var(--o)*.25);transform:translateY(0) scale(.8)}50%{opacity:var(--o);transform:translateY(-6px) scale(1.15)}}
+.arch .durood{margin-top:12px}
+.arch{padding-top:clamp(40px,11vw,62px)}
+.arch .name2{font-size:clamp(27px,7.4vw,42px);line-height:1.1;margin:16px 0 6px;white-space:nowrap}
+.seam{height:3px;background:linear-gradient(90deg,#8f6c28,#e9cf8a 30%,#c9a24e 50%,#e9cf8a 70%,#8f6c28);position:relative;z-index:2}
+.vphoto{margin:18px 0 0;border-radius:10px;overflow:hidden;border:1px solid rgba(150,110,50,.35);box-shadow:0 10px 24px rgba(60,40,20,.15)}
+.vphoto img{display:block;width:100%;height:auto}
+.vphoto + .map{margin-top:10px}
+.map{height:auto;aspect-ratio:400/220}
+.mapart{display:block;width:100%;height:100%;position:static}
+.vmap{display:block;margin:18px -8px 0;border-radius:12px;overflow:hidden;border:1px solid rgba(150,110,50,.35);box-shadow:0 10px 24px rgba(60,40,20,.15)}
+.vmap img{display:block;width:100%;height:auto}
+.venue-card{padding-left:14px;padding-right:14px}
