@@ -253,9 +253,9 @@ footer a{color:var(--gold2);text-decoration:none;border-bottom:1px solid rgba(23
 .jline{animation:jdash 1s linear infinite}
 @keyframes jdash{to{stroke-dashoffset:-18}}
 .jcar,.jman{position:absolute;left:0;top:0;offset-path:path("M150 0 C150 55 60 45 60 100 C60 155 150 145 150 200");animation:jdrive 7s linear infinite}
-.jcar{width:44px;offset-rotate:auto;offset-anchor:50% 75%;filter:drop-shadow(0 3px 4px rgba(0,0,0,.25))}
+.jcar{width:38px;offset-rotate:auto;offset-anchor:50% 75%;filter:drop-shadow(0 3px 4px rgba(0,0,0,.25))}
 .jcar svg{width:100%;display:block;transform:scaleX(-1)}
-.jman{width:18px;offset-rotate:0deg;offset-anchor:50% 95%}
+.jman{width:15px;offset-rotate:0deg;offset-anchor:50% 95%}
 .jman svg{width:100%;display:block;animation:jbob .45s ease-in-out infinite alternate}
 .jman .l1{animation:jleg .45s ease-in-out infinite alternate}.jman .l2{animation:jleg .45s ease-in-out infinite alternate-reverse}
 @keyframes jbob{to{transform:translateY(-1.5px)}}
