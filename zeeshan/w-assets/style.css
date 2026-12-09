@@ -242,20 +242,21 @@ footer a{color:var(--gold2);text-decoration:none;border-bottom:1px solid rgba(23
 .stop{display:flex;align-items:center;justify-content:center;gap:10px;margin:14px 0 4px}
 .stop .dot{width:34px;height:34px;border-radius:50%;background:#7a1a28;color:#fff;font-family:Cinzel;font-weight:700;font-size:15px;display:grid;place-items:center;border:3px solid #fff;box-shadow:0 3px 8px rgba(0,0,0,.25)}
 .stop .lt{font-family:Cinzel;font-size:11px;letter-spacing:.3em;color:var(--acc);font-weight:700;text-transform:uppercase}
-.journey{display:flex;flex-direction:column;align-items:center;gap:6px;margin:18px auto;max-width:420px;padding:0 22px}
-.jtrack{position:relative;width:100%;height:84px}
-.jpath{position:absolute;left:22px;right:22px;top:62px;height:3px;background:repeating-linear-gradient(90deg,#c9a24e 0 9px,transparent 9px 18px);animation:jdash 1.2s linear infinite}
-@keyframes jdash{to{background-position:18px 0}}
-.je{position:absolute;top:50px;width:26px;height:26px;border-radius:50%;background:#7a1a28;color:#fff;font-family:Cinzel;font-weight:700;font-size:12px;display:grid;place-items:center;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.25);z-index:2}
-.je.a{left:0}.je.b{right:0}
-.jcar{position:absolute;top:14px;left:10%;width:76px;animation:jdrive 5s cubic-bezier(.45,0,.55,1) infinite;filter:drop-shadow(0 5px 6px rgba(0,0,0,.25));z-index:3}
+.venue-card.vsm{max-width:330px;margin-left:auto;margin-right:auto;padding:34px 12px 18px}
+.vsm h4{font-size:clamp(13px,3.7vw,16px)}
+.vsm .addr{font-size:16px}
+.vsm .vmap{margin:12px -2px 0}
+.vsm .btn{font-size:11px;padding:12px 20px}
+.vsm .stop{margin:8px 0 2px}.vsm .stop .dot{width:30px;height:30px;font-size:13px}
+.journey{position:relative;width:300px;height:250px;margin:0 auto}
+.jsvg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.jline{animation:jdash 1s linear infinite}
+@keyframes jdash{to{stroke-dashoffset:-18}}
+.jcar{position:absolute;left:0;top:0;width:64px;offset-path:path("M150 0 C150 40 50 30 50 80 L50 170 C50 220 150 210 150 250");offset-rotate:auto;offset-anchor:50% 75%;animation:jdrive 5s ease-in-out infinite;filter:drop-shadow(0 4px 5px rgba(0,0,0,.25))}
 .jcar svg{width:100%;display:block;transform:scaleX(-1)}
-@keyframes jdrive{0%{left:4%;opacity:0}10%{opacity:1}85%{opacity:1}100%{left:calc(96% - 76px);opacity:0}}
-.petal{position:absolute;width:8px;height:8px;border-radius:8px 0;background:#e05a7a;opacity:0;animation:jpetal 5s ease-out infinite}
-.petal.p1{animation-delay:.8s}.petal.p2{animation-delay:1.9s;background:#e9cf8a}.petal.p3{animation-delay:3s}
-@keyframes jpetal{0%{left:20%;top:6px;opacity:0;transform:rotate(0)}20%{opacity:.9}100%{left:70%;top:0;opacity:0;transform:translateY(-14px) rotate(260deg)}}
-.petal.p2{animation-name:jpetal2}@keyframes jpetal2{0%{left:35%;top:4px;opacity:0}20%{opacity:.9}100%{left:85%;top:-10px;opacity:0;transform:rotate(-200deg)}}
-.jtext{text-align:center}
-.jtime{font-family:Bodoni;font-size:34px;line-height:1.1;margin-top:4px}
-.jnote{font-style:italic;font-size:17px;margin-top:2px}
-.jlink{display:inline-block;margin-top:8px;font-family:Cinzel;font-size:11px;letter-spacing:.16em;color:var(--acc);text-decoration:none;border-bottom:1px solid currentColor}
+@keyframes jdrive{0%{offset-distance:0%;opacity:0}8%{opacity:1}90%{opacity:1}100%{offset-distance:100%;opacity:0}}
+.jtext{position:absolute;left:96px;right:0;top:50%;transform:translateY(-50%);text-align:left}
+.jtime{font-family:Bodoni;font-size:32px;line-height:1.1;margin-top:4px}
+.jnote{font-style:italic;font-size:16px;margin-top:2px;line-height:1.3}
+.jlink{display:inline-block;margin-top:8px;font-family:Cinzel;font-size:10.5px;letter-spacing:.14em;color:var(--acc);text-decoration:none;border-bottom:1px solid currentColor}
+.journey + .venue-card{margin-top:0}
