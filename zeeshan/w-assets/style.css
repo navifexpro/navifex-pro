@@ -249,7 +249,7 @@ footer a{color:var(--gold2);text-decoration:none;border-bottom:1px solid rgba(23
 .je{position:absolute;top:50px;width:26px;height:26px;border-radius:50%;background:#7a1a28;color:#fff;font-family:Cinzel;font-weight:700;font-size:12px;display:grid;place-items:center;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.25);z-index:2}
 .je.a{left:0}.je.b{right:0}
 .jcar{position:absolute;top:14px;left:10%;width:76px;animation:jdrive 5s cubic-bezier(.45,0,.55,1) infinite;filter:drop-shadow(0 5px 6px rgba(0,0,0,.25));z-index:3}
-.jcar svg{width:100%;display:block}
+.jcar svg{width:100%;display:block;transform:scaleX(-1)}
 @keyframes jdrive{0%{left:4%;opacity:0}10%{opacity:1}85%{opacity:1}100%{left:calc(96% - 76px);opacity:0}}
 .petal{position:absolute;width:8px;height:8px;border-radius:8px 0;background:#e05a7a;opacity:0;animation:jpetal 5s ease-out infinite}
 .petal.p1{animation-delay:.8s}.petal.p2{animation-delay:1.9s;background:#e9cf8a}.petal.p3{animation-delay:3s}
