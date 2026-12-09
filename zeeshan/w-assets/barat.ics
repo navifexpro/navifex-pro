@@ -4,10 +4,10 @@ PRODID:-//Navifex Pro//Wedding//EN
 BEGIN:VEVENT
 UID:barat-zeeshan-2027@navifexpro.com
 DTSTAMP:20261117T000000Z
-DTSTART:20270116T060000Z
-DTEND:20270116T090000Z
+DTSTART:20270116T053000Z
+DTEND:20270116T083000Z
 SUMMARY:Barat  – Syed Zeeshan Haider
-LOCATION:Residence of Mr. & Mrs. Syed Sajjad Hussain\, Qila Sher Shah\, Manga Mandi\, Lahore
-DESCRIPTION:Location: https://maps.app.goo.gl/48rmYLWfdkgfNrkU9
+LOCATION:Residence of Mr. & Mrs. Syed Sajjad Hussain\, Qila Sher Shah\, Manga Mandi\, Lahore (Barat to Taj Mahal Banquet Hall\, Naain Sukh)
+DESCRIPTION:Location: https://www.google.com/maps/dir/?api=1&origin=31.308894,74.055881&destination=31.6026982,74.2358735&travelmode=driving
 END:VEVENT
 END:VCALENDAR
