@@ -91,8 +91,37 @@ function md(src) {
   flushP(); flushL();
   return out;
 }
-const plain = (src) => String(src || '').replace(/[#>*_`\[\]]/g, '').replace(/\(https?:[^)]*\)/g, '').replace(/\s+/g, ' ').trim();
+const plain = (src) => String(src || '').replace(/<style[\s\S]*?<\/style>/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/[#>*_`\[\]]/g, '').replace(/\(https?:[^)]*\)/g, '').replace(/\s+/g, ' ').trim();
 const imgUrl = (id) => (id ? `/blog-img/${id}` : '');
+
+// Designed (HTML) articles: a body that starts with an HTML tag is shown as HTML.
+// Only the logged-in admin can save articles; scripts, event handlers and embeds are still removed.
+const isHtml = (b) => /^\s*<(style|div|section|article|header|p|h[1-6]|figure|img|ul|ol|table|blockquote|!--)/i.test(String(b || ''));
+function safeHtml(src) {
+  return String(src || '')
+    .replace(/<script[\s\S]*?<\/script\s*>/gi, '')
+    .replace(/<\/?(script|iframe|object|embed|form|input|button|textarea|select|base|meta|link|frame|frameset)\b[^>]*>/gi, '')
+    .replace(/\son[a-z]+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, '')
+    .replace(/(href|src|action)\s*=\s*(["'])\s*(javascript|vbscript|data:text):[^"']*\2/gi, '$1="#"')
+    .replace(/(href|src)\s*=\s*(["'])\s*(javascript|vbscript):[^"']*\2/gi, '$1="#"')
+    .replace(/expression\s*\(/gi, '(').replace(/@import/gi, '');
+}
+const renderBody = (b) => (isHtml(b) ? safeHtml(b) : md(b));
+// pictures pasted inside an HTML article (data:image/...;base64) are stored like covers, so the article stays small
+async function storeInlineImages(env, html) {
+  const re = /data:(image\/(?:jpeg|jpg|png|webp));base64,([A-Za-z0-9+\/=\s]+)/g;
+  const found = [...html.matchAll(re)];
+  for (const m of found) {
+    const bin = atob(m[2].replace(/\s+/g, ''));
+    if (bin.length > MAX_IMG) throw new Error('A picture inside the article is too big (max 3 MB).');
+    const buf = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) buf[i] = bin.charCodeAt(i);
+    const id = uid();
+    await env.BLOG_KV.put('img:' + id, buf.buffer, { metadata: { type: m[1] === 'image/jpg' ? 'image/jpeg' : m[1] } });
+    html = html.replace(m[0], imgUrl(id));
+  }
+  return html;
+}
+
 
 
 // ---------- look & feel helpers ----------
@@ -104,7 +133,7 @@ const CATS = [
   { key: 'growth', name: 'Growth & Sales', color: '#a78bfa', re: /.*/ },
 ];
 const catOf = (p) => CATS.find((c) => c.key === p.category) || CATS.find((c) => c.re.test(`${p.title} ${p.keywords || ''}`.toLowerCase()));
-const readMins = (body) => Math.max(1, Math.round(String(body || '').split(/\s+/).length / 200));
+const readMins = (body) => Math.max(1, Math.round(plain(body).split(/\s+/).length / 200));
 const coverOf = (p) => (p.cover ? imgUrl(p.cover) : `/blog-cover/${p.slug}.svg`);
 function wrap(text, max) {
   const out = []; let line = '';
@@ -217,12 +246,12 @@ async function blogPost(req, env, url, slug) {
   const c = catOf(p);
   const all = live(await load(env));
   const related = all.filter((x) => x !== p && catOf(x) === c).concat(all.filter((x) => x !== p && catOf(x) !== c)).slice(0, 3);
-  const toc = String(p.body || '').split('\n').filter((l) => /^##\s+/.test(l.trim())).map((l) => l.trim().replace(/^##\s+/, ''));
+  const toc = isHtml(p.body) ? [] : String(p.body || '').split('\n').filter((l) => /^##\s+/.test(l.trim())).map((l) => l.trim().replace(/^##\s+/, ''));
   const body = `<article class="post">
   <img class="post-cover" src="${coverOf(p)}" alt="${esc(p.coverAlt || p.title)}" width="1200" height="675" fetchpriority="high">
   <p class="post-meta"><span class="b-tag" style="--c:${c.color}">${esc(c.name)}</span> By ${esc(p.author || 'Sufian Rasheed')} · <time datetime="${p.date}">${fmtDate(p.date)}</time> · ${readMins(p.body)} min read</p>
   ${toc.length > 2 ? `<nav class="post-toc" aria-label="In this article"><b>In this article</b><ol>${toc.map((h) => `<li><a href="#${slugify(h)}">${inline(h)}</a></li>`).join('')}</ol></nav>` : ''}
-  <div class="post-body">${md(p.body)}</div>
+  <div class="post-body${isHtml(p.body) ? ' post-html' : ''}">${renderBody(p.body)}</div>
   ${tags.length ? `<div class="post-tags">${tags.map((t) => `<span>${esc(t)}</span>`).join('')}</div>` : ''}
   <aside class="post-cta"><div><b>Want this done for your business?</b><p>Book a free 30-minute call. We'll look at where you are and suggest a simple plan.</p></div><a class="btn btn-primary" href="/contact#book"><span>Book a free call</span></a></aside>
 </article>
@@ -291,7 +320,9 @@ async function api(req, env, path) {
     let p = id ? list.find((x) => x.id === id) : null;
     if (id && !p) return json({ error: 'Post not found.' }, 404);
     const title = clean(f.get('title'), 140);
-    const body = clean(f.get('body'), 60000);
+    let rawBody = String(f.get('body') || '').trim();
+    if (isHtml(rawBody)) { try { rawBody = await storeInlineImages(env, rawBody); } catch (e) { return json({ error: e.message }, 400); } }
+    const body = clean(rawBody, isHtml(rawBody) ? 200000 : 60000);
     if (!title) return json({ error: 'Please add a title.' }, 400);
     if (body.length < 50) return json({ error: 'The article text is too short.' }, 400);
     let slug = slugify(f.get('slug') || title);
