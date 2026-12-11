@@ -420,11 +420,11 @@ async function adminProxy(req, env, url) {
 }
 
 // Sample invitation templates (Dec 2026): invite1.navifexpro.com ... invite5.navifexpro.com
-// serve the single-file pages in /invite1/ ... /invite5/. Names and places on them are made up.
+// serve the single-file pages in /weddings/invite1/ ... /weddings/invite5/. Names and places on them are made up.
 const INVITE_HOST = /^invite([1-5])\.navifexpro\.com$/;
 function invite(req, env, url, n) {
   if (url.pathname === '/' || url.pathname === '/index.html') {
-    return env.ASSETS.fetch(new Request(new URL('/invite' + n + '/', url), req));
+    return env.ASSETS.fetch(new Request(new URL('/weddings/invite' + n + '/', url), req));
   }
   return new Response(null, { status: 302, headers: { Location: '/' } });
 }
