@@ -419,11 +419,23 @@ async function adminProxy(req, env, url) {
   return new Response(r.body, { status: r.status, headers: out });
 }
 
+// Sample invitation templates (Dec 2026): invite1.navifexpro.com ... invite5.navifexpro.com
+// serve the single-file pages in /invite1/ ... /invite5/. Names and places on them are made up.
+const INVITE_HOST = /^invite([1-5])\.navifexpro\.com$/;
+function invite(req, env, url, n) {
+  if (url.pathname === '/' || url.pathname === '/index.html') {
+    return env.ASSETS.fetch(new Request(new URL('/invite' + n + '/', url), req));
+  }
+  return new Response(null, { status: 302, headers: { Location: '/' } });
+}
+
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);
     let path = url.pathname;
     if (url.hostname === WEDDING_HOST) return wedding(req, env, url);
+    const inv = url.hostname.match(INVITE_HOST);
+    if (inv) return invite(req, env, url, inv[1]);
     try {
       if (path === '/admin' || path.startsWith('/admin/')) return await adminProxy(req, env, url);
       if (path.startsWith('/api/blog/')) return await api(req, env, path);

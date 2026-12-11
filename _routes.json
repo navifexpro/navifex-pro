@@ -1,6 +1,7 @@
 {
   "version": 1,
   "include": [
+    "/",
     "/blog",
     "/blog/*",
     "/blog-img/*",
@@ -19,7 +20,8 @@
     "/walima/",
     "/w-assets/*",
     "/admin",
-    "/admin/*"
+    "/admin/*",
+    "/index.html"
   ],
   "exclude": []
 }
