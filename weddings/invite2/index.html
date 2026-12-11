@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <script>/* ?check: show every section at once for page checks */if(/[?&]check\b/.test(location.search)){window.IntersectionObserver=function(cb){var o=this;o.observe=function(el){setTimeout(function(){cb([{isIntersecting:true,target:el,intersectionRatio:1,boundingClientRect:el.getBoundingClientRect()}],o);},30);};o.unobserve=function(){};o.disconnect=function(){};o.takeRecords=function(){return[];};};document.documentElement.className+=' chk';}</script>
-<style>.chk main *,.chk main{transition-delay:0s!important;transition-duration:.05s!important}</style>
+<style>.chk main *,.chk main{transition-delay:0s!important;transition-duration:.05s!important}h2,h3,p,.sig{text-wrap:balance}</style>
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -165,7 +165,8 @@ body.op #fx{z-index:61}
 #hero{position:relative;z-index:1;min-height:100vh;min-height:100svh;display:flex;align-items:center;justify-content:center;text-align:center;
   padding:calc(16px + env(safe-area-inset-top)) 18px calc(14px + env(safe-area-inset-bottom));
   background:radial-gradient(ellipse at 0 0,rgba(243,214,207,.6),rgba(243,214,207,0) 45%),radial-gradient(ellipse at 100% 100%,rgba(141,163,138,.22),rgba(141,163,138,0) 50%)}
-#hero .hin{display:flex;flex-direction:column;align-items:center;width:100%;max-width:640px;will-change:transform}
+#hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:90px;background:linear-gradient(to bottom,transparent,var(--ivory));pointer-events:none}
+#hero .hin{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;width:100%;max-width:640px;will-change:transform}
 .garl{width:min(86vw,460px);height:auto;aspect-ratio:400/48}
 .garl.b{transform:scaleY(-1);margin-top:12px}
 #hero .bism{font-family:'Amiri',serif;font-size:clamp(20px,5.6vw,28px);line-height:1.7;color:var(--sage4);margin-top:6px;direction:rtl;opacity:0;transform:translateY(10px)}
@@ -206,7 +207,7 @@ h2{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;font
 .rv.zm{transform:scale(.93) translateY(18px)}
 .rv.tilt{transform:translateY(40px) rotate(-2.5deg)}
 .rv.tilt.r{transform:translateY(40px) rotate(2.5deg)}
-.rv.on{opacity:1;transform:none}
+.rv.on,.rv.tilt.r.on{opacity:1;transform:none}
 .d1{transition-delay:.12s}.d2{transition-delay:.24s}.d3{transition-delay:.36s}.d4{transition-delay:.48s}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 22px;border-radius:40px;border:0;cursor:pointer;text-decoration:none;
   font:500 12px 'Jost',sans-serif;letter-spacing:.22em;color:#fbf8f1;background:linear-gradient(135deg,#6f8a6b,#4d634b);
@@ -583,7 +584,7 @@ footer a{color:var(--gold2);text-underline-offset:3px}
               <path d="M0 214C40 186 70 192 104 180C140 168 170 190 204 176C240 162 270 178 300 170V300H0Z" fill="#b9c8b2"/>
               <path d="M0 236C50 220 90 230 130 218C170 206 220 228 300 212V300H0Z" fill="#94aa8f"/>
               <path d="M0 262C60 250 120 262 170 252C220 242 260 256 300 248V300H0Z" fill="#6f8a6b"/>
-              <path d="M70 120q6-5 12 0q6-5 12 0M196 108q5-4 10 0q5-4 10 0M226 124q4-3 8 0q4-3 8 0" fill="none" stroke="#6c675a" stroke-width="1.4" stroke-linecap="round"/>
+              <path d="M30 164q5-4 10 0q5-4 10 0M234 156q4-3 8 0q4-3 8 0M256 166q3.5-3 7 0q3.5-3 7 0" fill="none" stroke="#6c675a" stroke-width="1.4" stroke-linecap="round"/>
               <text x="150" y="56" text-anchor="middle" font-family="Jost, sans-serif" font-size="12" letter-spacing="5" fill="#4d634b">SAVE THE DATE</text>
               <text x="150" y="98" text-anchor="middle" font-family="Cormorant Garamond, serif" font-weight="600" font-size="34" letter-spacing="1" fill="#8a6a33">9 April 2027</text>
               <text x="150" y="136" text-anchor="middle" font-family="Parisienne, cursive" font-size="28" fill="#34463a">Usman <tspan font-family="Cormorant Garamond, serif" font-style="italic" font-size="24">&amp;</tspan> Mahnoor</text>
