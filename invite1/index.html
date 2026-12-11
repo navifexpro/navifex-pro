@@ -37,7 +37,7 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 #cover.open .seal{opacity:0;transform:translate(-50%,-50%) scale(.6)}
 .tap{position:absolute;z-index:4;bottom:max(7vh,30px);left:0;right:0;text-align:center;color:var(--gold2);font-family:Marcellus,serif;font-size:16px;letter-spacing:.08em;animation:breathe 2.4s ease-in-out infinite}
 .toptxt{position:absolute;z-index:4;top:max(8vh,36px);left:0;right:0;text-align:center;color:var(--gold2);font-family:Marcellus,serif;font-size:14px;letter-spacing:.18em}
-#cover.open .tap,#cover.open .toptxt{opacity:0;transition:opacity .4s}
+#cover.open .tap,#cover.open .toptxt{animation:none;opacity:0;transition:opacity .4s}
 @keyframes breathe{0%,100%{opacity:.45}50%{opacity:1}}
 
 /* ---------- HERO ---------- */
@@ -87,6 +87,7 @@ section{padding:clamp(56px,9vw,96px) max(5vw,18px)}
 .dress{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .dress i{width:22px;height:22px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #d9c6bd}
 .map{margin-top:auto;display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:999px;background:var(--wine);color:#fff;font-weight:500}
+.map svg{width:20px;height:20px;flex:none}
 .dots{display:flex;justify-content:center;gap:8px;margin-top:6px}
 .dots button{width:44px;height:44px;display:grid;place-items:center}
 .dots button i{width:8px;height:8px;border-radius:50%;background:rgba(236,211,145,.4);transition:all .3s}
@@ -249,7 +250,7 @@ footer a.cta{display:inline-flex;margin-top:18px;min-height:46px;align-items:cen
 </section>
 
 <footer>
-  <div class="script">Hamza &amp; Areeba</div>
+  <div class="script">Hamza&nbsp; &amp; &nbsp;Areeba</div>
   <p>Sample invitation. All names and places are made up.</p>
   <a class="cta" href="https://wa.me/923130111349">Want one like this? Designed by Navifex Pro</a>
 </footer>
