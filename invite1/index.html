@@ -22,7 +22,7 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 .ar{font-family:Amiri,serif;direction:rtl}
 
 /* ---------- GATEWAY COVER ---------- */
-#cover{position:fixed;inset:0;z-index:50;overflow:hidden;background:#1d0409;perspective:1400px;transition:opacity 1.1s ease 1.6s,visibility 0s 2.8s}
+#cover{position:fixed;inset:0;z-index:50;overflow:hidden;background:transparent;perspective:1400px;transition:opacity 1.1s ease 1.6s,visibility 0s 2.8s}
 #cover.gone{opacity:0;visibility:hidden}
 #cover .view{position:absolute;inset:0}
 .gate{position:absolute;inset:0;display:flex;justify-content:center;align-items:stretch}
@@ -33,7 +33,7 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 #cover.open .door.l{transform:rotateY(-105deg)}
 #cover.open .door.r{transform:rotateY(105deg)}
 .door svg{position:absolute;inset:0;width:100%;height:100%}
-.seal{position:absolute;z-index:4;left:50%;top:50%;transform:translate(-50%,-50%);width:118px;height:118px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#f6e2a6,#c9a04e 55%,#8a6a28);box-shadow:0 10px 30px rgba(0,0,0,.5),inset 0 0 0 3px rgba(255,255,255,.18);font-family:"Great Vibes",cursive;font-size:44px;color:#4a0d1c;transition:opacity .5s,transform .6s}
+.seal{position:absolute;z-index:4;left:50%;top:50%;transform:translate(-50%,-50%);width:118px;height:118px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#f6e2a6,#c9a04e 55%,#8a6a28);box-shadow:0 10px 30px rgba(0,0,0,.5),inset 0 0 0 3px rgba(255,255,255,.18);font-family:"Great Vibes",cursive;font-size:34px;color:#4a0d1c;letter-spacing:-.02em;transition:opacity .5s,transform .6s}
 #cover.open .seal{opacity:0;transform:translate(-50%,-50%) scale(.6)}
 .tap{position:absolute;z-index:4;bottom:max(7vh,30px);left:0;right:0;text-align:center;color:var(--gold2);font-family:Marcellus,serif;font-size:16px;letter-spacing:.08em;animation:breathe 2.4s ease-in-out infinite}
 .toptxt{position:absolute;z-index:4;top:max(8vh,36px);left:0;right:0;text-align:center;color:var(--gold2);font-family:Marcellus,serif;font-size:14px;letter-spacing:.18em}
@@ -41,9 +41,9 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 @keyframes breathe{0%,100%{opacity:.45}50%{opacity:1}}
 
 /* ---------- HERO ---------- */
-.hero{min-height:100svh;color:var(--cream);display:flex;flex-direction:column;align-items:center;text-align:center;padding:64px 20px 0;position:relative;overflow:hidden;background:linear-gradient(180deg,#2a0610 0%,#6b1428 34%,#c2522e 62%,#eba552 80%,#f5cf7f 100%)}
-.sun{position:absolute;left:50%;bottom:24%;width:min(70vw,420px);aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,#fff1c4 0%,#f6c96e 45%,rgba(246,201,110,0) 70%)}
-.palace{position:absolute;left:0;right:0;bottom:0;width:100%;height:auto;max-height:52%;}
+.hero{height:100svh;min-height:640px;color:var(--cream);display:flex;flex-direction:column;align-items:center;text-align:center;padding:64px 20px 0;position:relative;overflow:hidden;background:linear-gradient(180deg,#2a0610 0%,#6b1428 34%,#c2522e 62%,#eba552 80%,#f5cf7f 100%)}
+.sun{position:absolute;left:50%;bottom:14%;width:min(58vw,320px);aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,#fff1c4 0%,#f6c96e 45%,rgba(246,201,110,0) 70%)}
+.palace{position:absolute;left:0;right:0;bottom:0;width:100%;height:auto;max-height:42%}
 .hero .txt{position:relative;z-index:2}
 .hero .ar{font-size:22px;color:var(--gold2);margin-bottom:14px}
 .hero .lead{font-family:Marcellus,serif;font-size:14px;letter-spacing:.14em;color:var(--gold2)}
@@ -51,7 +51,7 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 .names span{display:block;font-family:Marcellus,serif;font-size:22px;color:var(--gold2);margin:4px 0}
 .hero .date{font-family:Marcellus,serif;font-size:18px;letter-spacing:.12em;color:#fff3d6;margin-top:10px}
 .hero .sub{max-width:30ch;margin:6px auto 0;color:#f3dcd3;font-size:15px}
-.hero .gap{flex:1;min-height:46vh}
+.hero .gap{flex:1}
 .hero.in .txt{animation:rise 1.4s cubic-bezier(.2,.7,.2,1) both}
 @keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
 
@@ -147,7 +147,7 @@ footer a.cta{display:inline-flex;margin-top:18px;min-height:46px;align-items:cen
 </g></svg><span style="position:absolute;left:10px;top:50%;width:10px;height:60px;border-radius:6px;background:linear-gradient(#f6e2a6,#a07b33);transform:translateY(-50%)"></span></div>
   </div>
   <div class="toptxt">THE WEDDING OF</div>
-  <div class="seal">H&amp;A</div>
+  <div class="seal">H&thinsp;&amp;&thinsp;A</div>
   <div class="tap">Tap to open the gates</div>
 </div>
 
