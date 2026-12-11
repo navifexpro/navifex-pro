@@ -114,6 +114,7 @@ button{font:inherit;color:inherit}
 #hero{position:relative;height:100vh;height:100svh;min-height:600px;overflow:hidden}
 #hero .sky{position:absolute;inset:0;z-index:0;background:linear-gradient(180deg,#fcebee 0%,#f9e0e4 40%,#f5d6d6 72%,#f1ddcd 100%)}
 #hero .hills{position:absolute;left:0;right:0;bottom:0;width:100%;height:24%;z-index:0}
+#hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:70px;z-index:1;background:linear-gradient(to bottom,rgba(255,248,245,0),#fff8f5);pointer-events:none}
 .bk{position:absolute;z-index:0;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.85),rgba(255,255,255,0) 70%);animation:bk 9s ease-in-out infinite}
 .bk.k1{width:120px;height:120px;left:-50px;top:14%}
 .bk.k2{width:80px;height:80px;right:-30px;top:30%;animation-delay:-3s}
@@ -206,8 +207,8 @@ h2::after{content:"";display:block;width:110px;height:12px;margin:12px auto 0;
 .verse .ref{margin-top:12px;font-weight:600;font-size:14px;letter-spacing:.2em;color:#a2626e}
 
 /* countdown */
-.cd{display:flex;justify-content:center;gap:10px;margin-top:40px}
-.bub{position:relative;width:clamp(64px,calc((100vw - 76px)/4),104px);aspect-ratio:1/1;border-radius:50%;
+.cd{display:flex;justify-content:center;gap:18px;margin-top:40px}
+.bub{position:relative;width:clamp(64px,calc((100vw - 124px)/4),104px);aspect-ratio:1/1;border-radius:50%;
   display:flex;flex-direction:column;align-items:center;justify-content:center;
   background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.95),rgba(255,255,255,.45) 55%,rgba(249,215,221,.5));
   -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
@@ -261,7 +262,7 @@ h2::after{content:"";display:block;width:110px;height:12px;margin:12px auto 0;
 .env.out .letter{z-index:6;transform:translateY(-104px);transition:transform .8s cubic-bezier(.3,1.3,.5,1)}
 .letter .lk{font:600 10px 'Montserrat',sans-serif;letter-spacing:.34em;padding-left:.34em;color:#a2626e}
 .letter .ld{font:italic 600 clamp(28px,8.4vw,34px)/1.1 'Cormorant Garamond',serif;color:#7a3a49;margin-top:6px;white-space:nowrap}
-.letter .ls{font-family:'Great Vibes',cursive;font-size:clamp(26px,7.4vw,32px);color:#b0646f;line-height:1.2;margin-top:6px;padding:0 .15em}
+.letter .ls{font-family:'Great Vibes',cursive;font-size:clamp(21px,5.6vw,25px);white-space:nowrap;color:#b0646f;line-height:1.2;margin-top:6px;padding:0 .15em}
 .letter .lm{font-size:15px;color:#6a4650;margin-top:2px;font-style:italic}
 .lhint{font-style:italic;font-size:17px;color:#8a5a64;margin-top:18px;transition:opacity .5s}
 .lhint.hide{opacity:0}
@@ -289,6 +290,7 @@ h2::after{content:"";display:block;width:110px;height:12px;margin:12px auto 0;
 .famc{padding:24px 20px 24px}
 .famc .fo{width:90px;height:45px;margin:0 auto 2px}
 .famc h3{font-family:'Great Vibes',cursive;font-weight:400;font-size:clamp(32px,8.6vw,38px);line-height:1.2;color:#9c5060;padding:0 .15em}
+.pre,.letter .ls,.famc h3,.ev h3,.cp .nm,.thx .sh{word-spacing:.16em}
 .famc .par{font-weight:600;font-size:19px;line-height:1.35;color:#5a2f3c;margin-top:8px}
 .famc .sib{font-size:18px;margin-top:14px;color:#5e3a45}
 .famc .cap{display:block;font:500 10px 'Montserrat',sans-serif;letter-spacing:.2em;color:#b0646f;text-transform:uppercase;margin-top:3px}
@@ -299,7 +301,7 @@ h2::after{content:"";display:block;width:110px;height:12px;margin:12px auto 0;
 #events{padding-left:0;padding-right:0}
 #events .wrap{padding:0 20px}
 .rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;
-  padding:26px calc(50% - min(150px,41vw)) 26px}
+  padding:26px calc(50% - min(150px,41vw)) 56px}
 .rail::-webkit-scrollbar{display:none}
 .ev{flex:0 0 min(300px,82vw);scroll-snap-align:center;transition:transform .35s ease,opacity .35s ease}
 .ev .card{overflow:hidden;border-radius:26px;height:100%;display:flex;flex-direction:column}
@@ -317,7 +319,7 @@ h2::after{content:"";display:block;width:110px;height:12px;margin:12px auto 0;
 .sched span{order:2;font-weight:600;white-space:nowrap}
 .ev .btn{margin-top:auto;width:100%}
 .ev .eb .sp{flex:1;min-height:14px}
-.prog{position:relative;width:210px;height:26px;margin:2px auto 0}
+.prog{position:relative;width:210px;height:26px;margin:-26px auto 0}
 .prog .trk,.prog .fil{position:absolute;left:0;top:50%;height:6px;margin-top:-3px;background:radial-gradient(circle,#e7c0c6 1.6px,transparent 2.2px) 0 50%/10px 6px repeat-x}
 .prog .trk{right:0}
 .prog .fil{width:0;background-image:radial-gradient(circle,#a5505f 1.9px,transparent 2.5px)}
@@ -372,7 +374,7 @@ h2::after{content:"";display:block;width:110px;height:12px;margin:12px auto 0;
 
 /* ending */
 .dusk{position:relative;z-index:2;height:90px;background:linear-gradient(180deg,rgba(252,239,239,0),#4a3d6a)}
-.night{position:relative;z-index:2;height:460px;overflow:hidden;background:linear-gradient(180deg,#4a3d6a 0%,#3a2f57 45%,#2b2138 100%)}
+.night{position:relative;z-index:2;margin-top:-2px;height:460px;overflow:hidden;background:linear-gradient(180deg,#4a3d6a 0%,#3a2f57 45%,#2b2138 100%)}
 .night .stars i{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;animation:tw 3.2s ease-in-out infinite}
 @keyframes tw{50%{opacity:.15}}
 .moon{position:absolute;right:5%;top:18px;width:50px;height:50px;border-radius:50%;
@@ -406,7 +408,7 @@ body.inpage .side{opacity:.55}
 @media (min-width:1100px){.side{display:block}}
 @media (max-width:370px){
   .htxt{padding-left:44px;padding-right:44px}
-  .cd{gap:8px}
+  .cd{gap:16px}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01s!important;animation-iteration-count:1!important;animation-delay:0s!important;transition-duration:.01s!important;transition-delay:0s!important}
