@@ -276,6 +276,7 @@ footer .small{font-size:13px;opacity:.75;margin-top:6px}
   .mand{width:420px;height:420px;margin-top:-210px}.mand.lft{left:-230px}.mand.rgt{right:-230px}
 }
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
+html.rec,html.rec *{cursor:none!important;caret-color:transparent}html.rec ::-webkit-scrollbar{display:none}
 </style>
 </head>
 <body class="locked">
@@ -665,6 +666,27 @@ footer .small{font-size:13px;opacity:.75;margin-top:6px}
   </defs>
 </svg>
 
+<script>
+/* rec mode: virtual clock for frame-by-frame capture (only with ?rec=1) */
+(function(){if(!/[?&]rec=1/.test(location.search))return;
+var vt=0,q=[],seq=0,raf=[],anims=new Map(),FR=1000/12;
+var _now=performance.now.bind(performance);performance.now=function(){return vt;};
+window.setTimeout=function(f,d){var id=++seq;q.push({id:id,t:vt+(d||0),f:f});return id;};
+window.clearTimeout=function(id){q=q.filter(function(x){return x.id!==id;});};
+window.setInterval=function(f,d){var id=++seq;(function sch(){q.push({id:id,t:vt+(d||1),f:function(){f();sch();},iv:1});})();return id;};
+window.clearInterval=window.clearTimeout;
+window.requestAnimationFrame=function(f){raf.push(f);return raf.length;};
+window.AudioContext=window.webkitAudioContext=undefined;
+function sync(){document.getAnimations().forEach(function(a){if(!anims.has(a)){anims.set(a,vt);}a.pause();a.currentTime=vt-anims.get(a);});}
+function step(ms){var end=vt+ms;while(true){q.sort(function(a,b){return a.t-b.t;});var n=q[0];if(!n||n.t>end)break;q.shift();vt=n.t;try{n.f();}catch(e){}}
+ vt=end;var r=raf;raf=[];r.forEach(function(f){try{f(vt);}catch(e){}});sync();}
+window.__step=step;
+addEventListener('keydown',function(e){if(e.key==='n'){step(FR);}else if(e.key==='m'){step(FR*10);}else if(e.key==='r'){document.querySelectorAll('.rv').forEach(function(x){x.classList.add('on');});step(5000);}},true);
+document.documentElement.classList.add('rec');
+addEventListener('load',function(){sync();});
+setInterval(function(){},1000);
+})();
+</script>
 <script>
 (function(){
 const NS='http://www.w3.org/2000/svg';
