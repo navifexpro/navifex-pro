@@ -82,12 +82,12 @@ img,svg{display:block}
 #hero .sun{position:absolute;left:50%;bottom:30%;width:min(70vw,360px);aspect-ratio:1;transform:translateX(-50%);border-radius:50%;
   background:radial-gradient(circle,#fff8e0 0%,#ffe2a1 22%,rgba(255,196,110,.55) 45%,transparent 70%);animation:breathe 6s ease-in-out infinite}
 @keyframes breathe{50%{transform:translateX(-50%) scale(1.08)}}
-.cloud{position:absolute;height:26px;border-radius:30px;background:rgba(255,226,214,.55);filter:blur(6px)}
+.cloud{position:absolute;height:38px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(255,232,222,.42) 0%,rgba(255,232,222,0) 70%);filter:blur(10px)}
 .cloud.c1{width:180px;top:38%;left:-200px;animation:drift 38s linear infinite}
 .cloud.c2{width:120px;top:30%;left:-140px;animation:drift 52s linear infinite 8s;opacity:.7}
 .cloud.c3{width:220px;top:46%;left:-240px;animation:drift 64s linear infinite 20s;opacity:.6}
 @keyframes drift{to{transform:translateX(calc(100vw + 480px))}}
-#hero .palace{position:absolute;left:50%;bottom:-2px;width:min(118vw,620px);transform:translateX(-50%);will-change:transform}
+#hero .palace{position:absolute;left:50%;bottom:-2px;width:min(100vw,520px);transform:translateX(-50%);will-change:transform}
 #hero .win{animation:lamp 4s ease-in-out infinite}
 @keyframes lamp{50%{fill:#ffe08a}}
 #hero .txt{position:absolute;left:0;right:0;top:calc(7svh + env(safe-area-inset-top));text-align:center;color:#fff3dc;padding:0 20px;will-change:transform}
@@ -95,19 +95,22 @@ img,svg{display:block}
 #hero .tog{margin-top:12px;font-size:14px;letter-spacing:.34em;text-transform:uppercase;opacity:0}
 .names{margin-top:6px;line-height:.92}
 .names .n{display:block;font-size:min(22vw,104px)}
-.names .amp{display:block;font-size:min(9vw,40px);color:#ffe3a6;margin:4px 0;opacity:0}
+.names .amp{display:block;font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;font-size:min(11vw,48px);color:#ffe3a6;margin:2px 0;opacity:0}
+.names .n.gold{background:none;filter:none;animation:none;color:inherit}
 .gold{background:linear-gradient(100deg,#b8842b 0%,#fff3c4 22%,#e7b54c 38%,#fff8de 50%,#d39d38 64%,#fff1c2 80%,#b8842b 100%);
   background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite;
   filter:drop-shadow(0 3px 10px rgba(60,10,30,.55))}
-.names .n span{display:inline-block;opacity:0;transform:translateY(22px) scale(.7);filter:blur(8px)}
+.names .n span{display:inline-block;opacity:0;transform:translateY(22px) scale(.7);filter:blur(8px);padding:0 .04em;
+  background:linear-gradient(100deg,#b8842b 0%,#fff3c4 22%,#e7b54c 38%,#fff8de 50%,#d39d38 64%,#fff1c2 80%,#b8842b 100%);
+  background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.go .names .n span{animation:letter .9s cubic-bezier(.2,.7,.2,1) forwards,shine 5s linear 3s infinite}
 #hero .when{margin-top:14px;font-size:14px;letter-spacing:.3em;opacity:0}
 .go .bism{animation:up 1s ease .3s forwards}
 .go .tog{animation:up 1s ease .7s forwards}
-.go .names .n span{animation:letter .9s cubic-bezier(.2,.7,.2,1) forwards}
 .go .names .amp{animation:up 1s ease 2s forwards}
 .go .when{animation:up 1s ease 3.2s forwards}
 @keyframes up{to{opacity:1;transform:none}}
-@keyframes letter{to{opacity:1;transform:none;filter:none}}
+@keyframes letter{to{opacity:1;transform:none;filter:drop-shadow(0 3px 8px rgba(60,10,30,.6))}}
 #hero .scroll{position:absolute;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:2;color:#fff3dc;text-align:center;font:600 11px 'Cinzel',serif;letter-spacing:.3em;opacity:0}
 .go .scroll{animation:fadein 1s ease 4s forwards}
 @keyframes fadein{to{opacity:1}}
@@ -126,7 +129,7 @@ body.inpage .mand{opacity:1}
 section{position:relative;z-index:2;padding:64px 26px;text-align:center}
 .wrap{max-width:560px;margin:0 auto}
 h2{font-family:'Cinzel',serif;font-weight:600;font-size:23px;letter-spacing:.16em;color:var(--maroon)}
-.pre{font-family:'Pinyon Script',cursive;font-size:30px;color:var(--gold);line-height:1;margin-bottom:2px}
+.pre{font-family:'Pinyon Script',cursive;font-size:30px;color:var(--gold);line-height:1.1;margin-bottom:2px;padding:0 .3em}
 .lead{font-size:19px;line-height:1.55;margin-top:14px;color:#5a2a1c}
 
 /* reveal */
@@ -249,9 +252,9 @@ h2{font-family:'Cinzel',serif;font-weight:600;font-size:23px;letter-spacing:.16e
 .wish .att button{flex:1;padding:10px 6px;border-radius:10px;border:1px solid #e3c9a6;background:#fffaf2;font:600 11px 'Cinzel',serif;letter-spacing:.08em;color:var(--maroon);cursor:pointer}
 .wish .att button.on{background:var(--maroon);color:#ffe3a6;border-color:var(--maroon)}
 .wish .btn{width:100%;margin-top:16px}
-.wall{max-width:420px;margin:18px auto 0;display:grid;gap:10px;text-align:left}
-.wall div{background:#fffaf2;border-left:4px solid var(--gold);border-radius:10px;padding:10px 14px;font-size:16px;animation:up .8s ease forwards;opacity:0;transform:translateY(16px)}
-.wall b{display:block;font:600 12px 'Cinzel',serif;letter-spacing:.1em;color:var(--maroon)}
+.wwall{max-width:420px;margin:18px auto 0;display:grid;gap:10px;text-align:left}
+.wwall div{background:#fffaf2;border-left:4px solid var(--gold);border-radius:10px;padding:10px 14px;font-size:16px;animation:up .8s ease forwards;opacity:0;transform:translateY(16px)}
+.wwall b{display:block;font:600 12px 'Cinzel',serif;letter-spacing:.1em;color:var(--maroon)}
 
 /* desert footer */
 .desert{position:relative;z-index:2;height:320px;overflow:hidden;background:linear-gradient(180deg,var(--cream) 0%,#fbe2bf 45%,#f6c98a 100%)}
@@ -327,7 +330,7 @@ footer .small{font-size:13px;opacity:.75;margin-top:6px}
 
 <canvas id="fx"></canvas>
 <button id="music" aria-label="Play or pause music">
-  <svg viewBox="0 0 24 24" fill="#4d0a17"><path d="M9 18.5a3 3 0 1 1-2-2.83V5l12-2v12.5a3 3 0 1 1-2-2.83V7.4L9 8.73z"/></svg>
+  <svg viewBox="0 0 24 24" fill="#4d0a17"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
 </button>
 <div class="mand lft" aria-hidden="true"><svg viewBox="-150 -150 300 300" class="msvg"></svg></div>
 <div class="mand rgt" aria-hidden="true"><svg viewBox="-150 -150 300 300" class="msvg"></svg></div>
@@ -555,7 +558,7 @@ footer .small{font-size:13px;opacity:.75;margin-top:6px}
         <label for="wm">YOUR DUA FOR THE COUPLE</label><textarea id="wm" maxlength="160" placeholder="Write a few kind words..."></textarea>
         <button class="btn" type="submit">SEND WISHES ✨</button>
       </form>
-      <div class="wall" id="wall"></div>
+      <div class="wwall" id="wall"></div>
     </div>
   </section>
 
