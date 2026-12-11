@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>/* ?check: show every section at once for page checks */if(/[?&]check\b/.test(location.search)){window.IntersectionObserver=function(cb){var o=this;o.observe=function(el){setTimeout(function(){cb([{isIntersecting:true,target:el,intersectionRatio:1,boundingClientRect:el.getBoundingClientRect()}],o);},30);};o.unobserve=function(){};o.disconnect=function(){};o.takeRecords=function(){return[];};};document.documentElement.className+=' chk';}</script>
+<style>.chk main *,.chk main{transition-delay:0s!important;transition-duration:.05s!important}</style>
+
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
@@ -951,9 +954,9 @@ function prepDraw(s,base,span){
     var a=el('tspan',{},t);a.textContent='U';var b=el('tspan',{dx:11},t);b.textContent='M';
   }
   mono('#fbecc4',-0.7,-0.7,0.75);mono('#6e4e18',0,0,1);
-  el('path',{d:'M50 45C52 48 52 52 50 55C48 52 48 48 50 45Z',fill:'#7a5a22'},g);
-  el('path',{d:'M40 70Q50 75 60 70',fill:'none',stroke:'#7a5a22','stroke-width':1.1,'stroke-linecap':'round'},g);
-  el('path',{d:'M44 71.5L41 68.5M56 71.5L59 68.5',fill:'none',stroke:'#7a5a22','stroke-width':1,'stroke-linecap':'round'},g);
+  el('path',{d:'M50 48.2L51.8 50L50 51.8L48.2 50Z',fill:'#7a5a22'},g);
+  el('path',{d:'M38 70.5H46.5M53.5 70.5H62',fill:'none',stroke:'#7a5a22','stroke-width':1,'stroke-linecap':'round'},g);
+  el('path',{d:'M50 68.4L52.1 70.5L50 72.6L47.9 70.5Z',fill:'#7a5a22'},g);
 })();
 
 spray($('sprayL'));spray($('sprayR'));
