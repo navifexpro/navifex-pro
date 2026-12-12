@@ -7,7 +7,6 @@ const q=new URLSearchParams(location.search),f=document.getElementById('f'),w=+q
 f.style.width=w+'px';f.style.height=h+'px';f.src='/weddings/'+(q.get('p')||'invite1')+'/'+(q.get('x')||'');
 const W=()=>f.contentWindow,Y=()=>document.getElementById('y').textContent=Math.round(W().scrollY)+'/'+(W().document.documentElement.scrollHeight-h);
 const by=d=>{W().scrollBy(0,d);setTimeout(Y,400)};
-top.onclick=()=>{W().scrollTo(0,0);setTimeout(Y,400)};
 document.getElementById('top').onclick=()=>{W().scrollTo(0,0);setTimeout(Y,400)};
 document.getElementById('up').onclick=()=>by(-h+80);document.getElementById('dn').onclick=()=>by(h-80);document.getElementById('dn2').onclick=()=>by((h>>1));
 document.getElementById('end').onclick=()=>{W().scrollTo(0,1e6);setTimeout(Y,400)};
