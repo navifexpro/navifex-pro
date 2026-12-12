@@ -428,6 +428,29 @@ body.inpage .side{opacity:.55}
   .bz{display:none}
 }
 </style>
+<style>
+/* polish pass 12 Dec: faster reveals, tidy line breaks, smaller music button on phones */
+h1,h2,h3,.pre{text-wrap:balance}
+p,li,dd,dt{text-wrap:pretty}
+.nw{white-space:nowrap}
+footer div,footer p{text-wrap:balance}
+.rv{transition-duration:.75s!important}
+@media (max-width:480px){
+ #music{width:44px!important;height:44px!important;right:calc(10px + env(safe-area-inset-right))!important;bottom:calc(10px + env(safe-area-inset-bottom))!important}
+ #music svg{width:20px!important;height:20px!important}
+ #fx{opacity:.6}
+}
+
+.lwrap{height:224px;transition:height .9s ease}
+.lwrap:has(.env.open){height:340px}
+.letter .ls{font-size:clamp(19px,5.2vw,25px)}
+.rail{align-items:flex-start}
+.ev .card{height:auto}
+.venue .vn{font-size:clamp(19px,5.6vw,23px);letter-spacing:.03em}
+.att button{font-size:clamp(9px,2.6vw,10px);letter-spacing:.08em;white-space:nowrap}
+.wall .w b span{margin-left:2px;white-space:nowrap}
+@media (max-width:480px){.story{padding-left:46px}.st .node{left:-46px;width:36px;height:36px}.vine{width:34px}.st .card{padding:16px 16px}}
+</style>
 </head>
 <body class="locked">
 
@@ -604,7 +627,7 @@ body.inpage .side{opacity:.55}
             <svg class="base" viewBox="0 0 200 100" aria-hidden="true"><use href="#clusterS" width="200" height="100"/></svg>
           </div></div>
           <h3 class="nm">Daniyal</h3><div class="role">THE GROOM</div>
-          <p class="tagl">Son of the Shahid family</p>
+          <p class="tagl">Son of the<br>Shahid family</p>
         </div>
         <div class="cp rv rt d2">
           <div class="fl"><div class="ov">
@@ -613,7 +636,7 @@ body.inpage .side{opacity:.55}
             <svg class="base" viewBox="0 0 200 100" aria-hidden="true"><use href="#clusterS" width="200" height="100"/></svg>
           </div></div>
           <h3 class="nm">Ayesha</h3><div class="role">THE BRIDE</div>
-          <p class="tagl">Daughter of the Qureshi family</p>
+          <p class="tagl">Daughter of the<br>Qureshi family</p>
         </div>
       </div>
       <p class="ph rv up">The couple's own photos go here</p>
@@ -629,14 +652,14 @@ body.inpage .side{opacity:.55}
         <div class="famc glass rv lf">
           <svg class="fo" viewBox="0 0 200 100" aria-hidden="true"><use href="#clusterS" width="200" height="100"/></svg>
           <h3>The Groom's Family</h3>
-          <p class="par">Mr. Shahid Iqbal <span class="amp">&amp;</span> Mrs. Nusrat Shahid</p>
+          <p class="par"><span class="nw">Mr. Shahid Iqbal</span> <span class="nw"><span class="amp">&amp;</span> Mrs. Nusrat Shahid</span></p>
           <p class="sib">Umar Shahid · Hira Shahid<span class="cap">brother and sister of the groom</span></p>
           <p class="eld">Dada Ji · <b>Malik Muhammad Iqbal</b></p>
         </div>
         <div class="famc glass rv rt d1">
           <svg class="fo" viewBox="0 0 200 100" aria-hidden="true"><use href="#clusterS" width="200" height="100"/></svg>
           <h3>The Bride's Family</h3>
-          <p class="par">Dr. Imran Qureshi <span class="amp">&amp;</span> Mrs. Sadia Imran</p>
+          <p class="par"><span class="nw">Dr. Imran Qureshi</span> <span class="nw"><span class="amp">&amp;</span> Mrs. Sadia Imran</span></p>
           <p class="sib">Ali Imran · Zainab Imran<span class="cap">brother and sister of the bride</span></p>
           <p class="eld">Nana Ji · <b>Hakeem Abdul Majeed</b></p>
         </div>
@@ -1084,7 +1107,7 @@ gate.addEventListener('click',openGate);
 addEventListener('keydown',function(e){if(!opened&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openGate();}});
 
 /* ---------- 8. scroll reveals ---------- */
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);}});},{threshold:.16,rootMargin:'0px 0px -6% 0px'});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);}});},{threshold:.04,rootMargin:'0px 0px -4% 0px'});
 document.querySelectorAll('.rv').forEach(function(r){io.observe(r);});
 
 /* ---------- 9. story vine that grows with scrolling ---------- */
@@ -1155,7 +1178,7 @@ atts.forEach(function(b){b.addEventListener('click',function(){atts.forEach(func
 function addWish(name,status,msg){
   var d=document.createElement('div');d.className='w glass';
   d.innerHTML='<svg viewBox="0 0 100 100" aria-hidden="true"><use href="#roseA" width="100" height="100"/></svg>';
-  var b=document.createElement('b');b.textContent=name;var sp=document.createElement('span');sp.textContent=status;b.appendChild(sp);
+  var b=document.createElement('b');b.textContent=name+' ';var sp=document.createElement('span');sp.textContent=status;b.appendChild(sp);
   var p=document.createElement('p');p.textContent=msg;d.appendChild(b);d.appendChild(p);
   $('wall').prepend(d);
 }

@@ -440,6 +440,25 @@ footer a{color:#f3d98b;text-decoration:underline;text-underline-offset:3px}
   .shoot{display:none}
 }
 </style>
+<style>
+/* polish pass 12 Dec: faster reveals, tidy line breaks, smaller music button on phones */
+h1,h2,h3,.pre{text-wrap:balance}
+p,li,dd,dt{text-wrap:pretty}
+.nw{white-space:nowrap}
+footer div,footer p{text-wrap:balance}
+.rv{transition-duration:.75s!important}
+@media (max-width:480px){
+ #music{width:44px!important;height:44px!important;right:calc(10px + env(safe-area-inset-right))!important;bottom:calc(10px + env(safe-area-inset-bottom))!important}
+ #music svg{width:20px!important;height:20px!important}
+ #fx{opacity:.6}
+}
+
+.farmaan{width:min(80vw,360px)}
+#save,.farmaan{overflow-anchor:none}
+.pre{line-height:1.35;margin-bottom:6px}
+.venue .nm{font-size:clamp(14px,4.2vw,17px);letter-spacing:.06em}
+.seg button,.evp button{font-size:clamp(9.5px,2.8vw,11px);letter-spacing:.04em;white-space:nowrap}
+</style>
 </head>
 <body class="locked">
 
@@ -610,7 +629,7 @@ footer a{color:#f3d98b;text-decoration:underline;text-underline-offset:3px}
           </div>
           <div class="who">Bilal</div>
           <div class="rel">THE GROOM</div>
-          <div class="par">Son of Mr. <span class="a">&amp;</span> Mrs. Naveed Akhtar</div>
+          <div class="par">Son of <span class="nw">Mr. <span class="a">&amp;</span> Mrs.</span> <span class="nw">Naveed Akhtar</span></div>
         </div>
         <div class="pf rv fromr d2">
           <div class="fr">
@@ -624,7 +643,7 @@ footer a{color:#f3d98b;text-decoration:underline;text-underline-offset:3px}
           </div>
           <div class="who">Zoya</div>
           <div class="rel">THE BRIDE</div>
-          <div class="par">Daughter of Mr. <span class="a">&amp;</span> Mrs. Arshad Hussain</div>
+          <div class="par">Daughter of <span class="nw">Mr. <span class="a">&amp;</span> Mrs.</span> <span class="nw">Arshad Hussain</span></div>
         </div>
       </div>
       <p class="ph rv rise">The couple's own photos go here</p>
@@ -646,7 +665,7 @@ footer a{color:#f3d98b;text-decoration:underline;text-underline-offset:3px}
             <div class="fbody">
               <h3>The Groom's Family</h3>
               <dl>
-                <dt>PARENTS</dt><dd>Mr. Naveed Akhtar <span class="a">&amp;</span> Mrs. Samina Naveed</dd>
+                <dt>PARENTS</dt><dd><span class="nw">Mr. Naveed Akhtar</span> <span class="nw"><span class="a">&amp;</span> Mrs. Samina Naveed</span></dd>
                 <dt>SIBLINGS</dt><dd>Hamid Naveed · Maryam Naveed</dd>
                 <dt>DADA JI</dt><dd>Mian Abdul Ghafoor</dd>
               </dl>
@@ -659,7 +678,7 @@ footer a{color:#f3d98b;text-decoration:underline;text-underline-offset:3px}
             <div class="fbody">
               <h3>The Bride's Family</h3>
               <dl>
-                <dt>PARENTS</dt><dd>Mr. Arshad Hussain <span class="a">&amp;</span> Mrs. Nighat Arshad</dd>
+                <dt>PARENTS</dt><dd><span class="nw">Mr. Arshad Hussain</span> <span class="nw"><span class="a">&amp;</span> Mrs. Nighat Arshad</span></dd>
                 <dt>SIBLINGS</dt><dd>Ahmed Arshad · Sara Arshad</dd>
                 <dt>NANA JI</dt><dd>Syed Iftikhar Shah</dd>
               </dl>
@@ -1175,7 +1194,7 @@ document.addEventListener('keydown',function(e){if(!opened&&(e.key==='Enter'||e.
 /* ---------- reveal on scroll ---------- */
 var rvs=document.querySelectorAll('.rv,.drow');
 if('IntersectionObserver' in window){
-  var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('on');io.unobserve(en.target);}});},{threshold:.15,rootMargin:'0px 0px -6% 0px'});
+  var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('on');io.unobserve(en.target);}});},{threshold:.04,rootMargin:'0px 0px -4% 0px'});
   for(var v=0;v<rvs.length;v++){io.observe(rvs[v]);}
 }else{for(var v2=0;v2<rvs.length;v2++){rvs[v2].classList.add('on');}}
 
@@ -1255,7 +1274,7 @@ $('rsvpForm').addEventListener('submit',function(e){
 /* ---------- Shukriya sky lanterns (side lanes only, text stays clear) ---------- */
 var skyLan=$('skyLan');
 for(var L=0;L<12;L++){
-  var lane=L%2===0?rnd(1,11):rnd(82,92);
+  var lane=window.innerWidth<600?(L%2===0?rnd(0,5):rnd(88,94)):(L%2===0?rnd(1,11):rnd(82,92));
   var sl=document.createElement('div');sl.className='sl';
   sl.style.left=lane+'%';
   sl.style.setProperty('--w',rnd(14,26).toFixed(1)+'px');

@@ -291,6 +291,26 @@ footer .small{font-size:13px;opacity:.75;margin-top:6px}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
 
 </style>
+<style>
+/* polish pass 12 Dec: faster reveals, tidy line breaks, smaller music button on phones */
+h1,h2,h3,.pre{text-wrap:balance}
+p,li,dd,dt{text-wrap:pretty}
+.nw{white-space:nowrap}
+footer div,footer p{text-wrap:balance}
+.rv{transition-duration:.75s!important}
+@media (max-width:480px){
+ #music{width:44px!important;height:44px!important;right:calc(10px + env(safe-area-inset-right))!important;bottom:calc(10px + env(safe-area-inset-bottom))!important}
+ #music svg{width:20px!important;height:20px!important}
+ #fx{opacity:.6}
+}
+
+#gate .cta{background:radial-gradient(ellipse at 50% 60%,rgba(25,4,8,.62),rgba(25,4,8,.35) 55%,transparent 75%);padding:18px 0 10px}
+#gate .sc[style]{font-size:clamp(30px,10vw,44px)!important}
+#hero .tog{font-size:clamp(11px,3.4vw,14px);letter-spacing:.24em;white-space:nowrap}
+#hero .scroll{text-shadow:0 1px 6px rgba(0,0,0,.85),0 0 2px rgba(0,0,0,.9)}
+.famcard p{font-size:clamp(16px,4.6vw,18px)}
+@media (max-width:420px){h2{font-size:clamp(18px,5.6vw,23px);letter-spacing:.12em}section{padding-left:24px;padding-right:24px}}
+</style>
 </head>
 <body class="locked">
 
@@ -322,8 +342,8 @@ footer .small{font-size:13px;opacity:.75;margin-top:6px}
       <circle cx="200" cy="300" r="8" fill="#f7c331"/>
       <rect x="76" y="296" width="248" height="8" fill="#7a1325"/>
       <path d="M150 90C150 60 175 44 200 30C225 44 250 60 250 90Z" fill="url(#sand)" stroke="#7a1325" stroke-width="3"/>
-      <path d="M200 30V10M195 16h10" stroke="#c9962f" stroke-width="3"/>
-      <circle cx="200" cy="8" r="4" fill="#f7c331"/>
+      <path d="M200 30V16" stroke="#c9962f" stroke-width="3"/>
+      <circle cx="200" cy="15" r="3.2" fill="#f7c331"/><path d="M203.5 1.5a6 6 0 1 0 0 10.5 4.6 4.6 0 1 1 0-10.5Z" fill="#f7c331"/>
       <path d="M40 90C40 72 52 62 62 54C72 62 84 72 84 90ZM316 90C316 72 328 62 338 54C348 62 360 72 360 90Z" fill="url(#sand)" stroke="#7a1325" stroke-width="3"/>
       <rect x="20" y="86" width="360" height="10" fill="#7a1325"/>
       <g id="pea1" transform="translate(104 222) scale(.7)"></g>
@@ -464,13 +484,13 @@ footer .small{font-size:13px;opacity:.75;margin-top:6px}
           <div class="arch o"><svg class="lotus" viewBox="0 0 40 40"><use href="#lot"/></svg><div class="pic">
             <svg viewBox="0 0 150 200"><use href="#groom"/></svg></div></div></div>
           <div class="who">Hamza</div><div class="rel">THE GROOM</div>
-          <div class="par">Son of Ch. Imtiaz Ahmed &amp; Mrs. Nasreen Imtiaz</div>
+          <div class="par">Son of <span class="nw">Ch. Imtiaz Ahmed</span> <span class="nw">&amp; Mrs. Nasreen Imtiaz</span></div>
         </div>
         <div class="pf rv rt d2"><div class="float b2">
           <div class="arch b"><svg class="lotus" viewBox="0 0 40 40"><use href="#lot"/></svg><div class="pic">
             <svg viewBox="0 0 150 200"><use href="#bride"/></svg></div></div></div>
           <div class="who">Areeba</div><div class="rel">THE BRIDE</div>
-          <div class="par">Daughter of Malik Javed Iqbal &amp; Mrs. Farzana Javed</div>
+          <div class="par">Daughter of <span class="nw">Malik Javed Iqbal</span> <span class="nw">&amp; Mrs. Farzana Javed</span></div>
         </div>
       </div>
       <div class="ph rv up">The couple's own photos go in these frames</div>
@@ -484,11 +504,11 @@ footer .small{font-size:13px;opacity:.75;margin-top:6px}
       <div class="fam">
         <div class="famcard arch g rv lf"><div class="in">
           <h3>The Groom's Family</h3>
-          <p><b>Ch. Imtiaz Ahmed &amp; Mrs. Nasreen Imtiaz</b><br>Ali Imtiaz · Sana Imtiaz<br>Dada Ji: Ch. Mushtaq Ahmed</p>
+          <p><b><span class="nw">Ch. Imtiaz Ahmed</span> <span class="nw">&amp; Mrs. Nasreen Imtiaz</span></b><br>Ali Imtiaz · Sana Imtiaz<br>Dada Ji: Ch. Mushtaq Ahmed</p>
         </div></div>
         <div class="famcard arch p rv rt"><div class="in">
           <h3>The Bride's Family</h3>
-          <p><b>Malik Javed Iqbal &amp; Mrs. Farzana Javed</b><br>Usman Javed · Hira Javed<br>Nana Ji: Malik Bashir Ahmed</p>
+          <p><b><span class="nw">Malik Javed Iqbal</span> <span class="nw">&amp; Mrs. Farzana Javed</span></b><br>Usman Javed · Hira Javed<br>Nana Ji: Malik Bashir Ahmed</p>
         </div></div>
       </div>
     </div>
@@ -824,7 +844,7 @@ gate.querySelector('.hit').addEventListener('click',openGate);
 addEventListener('keydown',function(e){if(!opened&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openGate();}});
 
 /* scroll reveal, parallax, side mandalas */
-const io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);}});},{threshold:.18});
+const io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);}});},{threshold:.04,rootMargin:'0px 0px -4% 0px'});
 document.querySelectorAll('.rv').forEach(function(r){io.observe(r);});
 const pal=document.querySelector('#hero .palace'),htxt=document.querySelector('#hero .txt'),sun=document.querySelector('#hero .sun');let ticking=false;
 function onScroll(){const y=scrollY,h=hero.offsetHeight;

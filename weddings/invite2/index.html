@@ -417,6 +417,25 @@ footer a{color:var(--gold2);text-underline-offset:3px}
   .chip{opacity:1;transform:none}
 }
 </style>
+<style>
+/* polish pass 12 Dec: faster reveals, tidy line breaks, smaller music button on phones */
+h1,h2,h3,.pre{text-wrap:balance}
+p,li,dd,dt{text-wrap:pretty}
+.nw{white-space:nowrap}
+footer div,footer p{text-wrap:balance}
+.rv{transition-duration:.75s!important}
+@media (max-width:480px){
+ #music{width:44px!important;height:44px!important;right:calc(10px + env(safe-area-inset-right))!important;bottom:calc(10px + env(safe-area-inset-bottom))!important}
+ #music svg{width:20px!important;height:20px!important}
+ #fx{opacity:.6}
+}
+
+.pol .ph svg{filter:brightness(.38) sepia(.9) contrast(.75) blur(2px)}
+.pol .chem{opacity:.55}
+.pol.dev .ph svg{filter:none}.pol.dev .chem{opacity:0}
+.wc b{font-size:10px;letter-spacing:.12em}
+.wc b span{white-space:nowrap}
+</style>
 </head>
 <body class="locked op">
 
@@ -514,11 +533,11 @@ footer a{color:var(--gold2);text-underline-offset:3px}
       <div class="paper rv zm d1">
         <svg class="psprig bot draw" id="invSprig" viewBox="0 0 160 40" aria-hidden="true"></svg>
         <p class="in1">With hearts full of gratitude,</p>
-        <p class="fam"><b>Mr. Tariq Mehmood &amp; Mrs. Shazia Tariq</b></p>
+        <p class="fam"><b><span class="nw">Mr. Tariq Mehmood</span> <span class="nw">&amp; Mrs. Shazia Tariq</span></b></p>
         <p class="and">AND</p>
-        <p class="fam"><b>Mr. Kamran Saeed &amp; Mrs. Rubina Kamran</b></p>
+        <p class="fam"><b><span class="nw">Mr. Kamran Saeed</span> <span class="nw">&amp; Mrs. Rubina Kamran</span></b></p>
         <p class="in2">request the pleasure of your company at the wedding of their beloved children, Usman and Mahnoor.</p>
-        <p class="in3">ISLAMABAD · 8 TO 10 APRIL 2027</p>
+        <p class="in3">ISLAMABAD · <span class="nw">8 TO 10 APRIL 2027</span></p>
       </div>
       <div class="elders rv d1">
         <div class="eb">With the duas of our elders</div>
@@ -731,7 +750,7 @@ footer a{color:var(--gold2);text-underline-offset:3px}
             <circle cx="64" cy="176" r="5" fill="#fffdf7" stroke="#c4877f" stroke-width="2.5"/>
             <circle cx="230" cy="70" r="10" fill="#c4877f" opacity=".3"><animate attributeName="r" values="6;22;6" dur="2.4s" repeatCount="indefinite"/><animate attributeName="opacity" values=".45;0;.45" dur="2.4s" repeatCount="indefinite"/></circle>
             <g class="vpin"><path d="M230 70s-14-15-14-26a14 14 0 0 1 28 0c0 11-14 26-14 26z" fill="#4d634b"/><circle cx="230" cy="44" r="6" fill="#f3d6cf"/></g>
-            <text x="252" y="40" font-family="Jost, sans-serif" font-size="11" letter-spacing="2" fill="#4d634b">RANG MAHAL</text>
+            <text x="214" y="40" text-anchor="end" font-family="Jost, sans-serif" font-size="11" letter-spacing="2" fill="#4d634b">RANG MAHAL</text>
           </svg>
         </div>
         <div class="vb">
@@ -1265,7 +1284,7 @@ var io=new IntersectionObserver(function(es){
       io.unobserve(t);
     }
   });
-},{threshold:0.2,rootMargin:'0px 0px -6% 0px'});
+},{threshold:0.04,rootMargin:'0px 0px -4% 0px'});
 [].forEach.call(D.querySelectorAll('main .rv'),function(r){io.observe(r);});
 drawEls.forEach(function(s){if(s.closest('main')&&!s.classList.contains('rv')){io.observe(s);}});
 
@@ -1303,6 +1322,9 @@ pol.addEventListener('click',function(){
   $('polHint').textContent='Developing with love...';
   setTimeout(function(){$('polHint').textContent='Developed! See you on 9 April';var r=pol.getBoundingClientRect();pop(r.left+r.width/2,r.top+r.height*0.4,40);},4300);
 });
+
+/* polish: develop the photo by itself if nobody taps it */
+if('IntersectionObserver' in window){var polT=null,polIO=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!polDone){polT=setTimeout(function(){if(!polDone){pol.click();}},2600);}else if(polT){clearTimeout(polT);polT=null;}});},{threshold:.6});polIO.observe(pol);}
 
 /* ================= event flip cards ================= */
 [].forEach.call(D.querySelectorAll('.ev'),function(card){

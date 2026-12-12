@@ -408,6 +408,25 @@ footer .small{font-size:15px;margin-top:4px}
   .doli{animation:none!important;left:50%;transform:translateX(-50%)}
 }
 </style>
+<style>
+/* polish pass 12 Dec: faster reveals, tidy line breaks, smaller music button on phones */
+h1,h2,h3,.pre{text-wrap:balance}
+p,li,dd,dt{text-wrap:pretty}
+.nw{white-space:nowrap}
+footer div,footer p{text-wrap:balance}
+.rv{transition-duration:.75s!important}
+@media (max-width:480px){
+ #music{width:44px!important;height:44px!important;right:calc(10px + env(safe-area-inset-right))!important;bottom:calc(10px + env(safe-area-inset-bottom))!important}
+ #music svg{width:20px!important;height:20px!important}
+ #fx{opacity:.6}
+}
+
+@keyframes tk{from{transform:translateY(-5px) scale(.9);opacity:.45}to{transform:none;opacity:1}}
+.fcard h3{font-size:clamp(28px,7.4vw,40px)}
+.bism{margin-bottom:10px}
+.att button{font-size:clamp(14px,4.2vw,17px);white-space:nowrap}
+@media (max-width:480px){.chips{gap:7px}.chip{font-size:15px;gap:7px;padding:5px 12px 5px 5px}.chip i{width:22px;height:22px}}
+</style>
 </head>
 <body class="locked">
 
@@ -636,7 +655,7 @@ footer .small{font-size:15px;margin-top:4px}
           <div class="ptop" aria-hidden="true"><svg viewBox="0 0 96 32"><use href="#orn"/></svg></div>
           <h3>The Dulha's Family</h3>
           <div class="lbl">PARENTS</div>
-          <p><b>Ch. Asghar Ali &amp; Mrs. Parveen Asghar</b></p>
+          <p><b><span class="nw">Ch. Asghar Ali</span> <span class="nw">&amp; Mrs. Parveen Asghar</span></b></p>
           <div class="lbl">SIBLINGS</div>
           <p>Rizwan Asghar · Ayesha Asghar</p>
         </div>
@@ -644,7 +663,7 @@ footer .small{font-size:15px;margin-top:4px}
           <div class="ptop" aria-hidden="true"><svg viewBox="0 0 96 32"><use href="#orn"/></svg></div>
           <h3>The Dulhan's Family</h3>
           <div class="lbl">PARENTS</div>
-          <p><b>Rana Zulfiqar Ahmed &amp; Mrs. Tahira Zulfiqar</b></p>
+          <p><b><span class="nw">Rana Zulfiqar Ahmed</span> <span class="nw">&amp; Mrs. Tahira Zulfiqar</span></b></p>
           <div class="lbl">SIBLINGS</div>
           <p>Hamza Zulfiqar · Noor Zulfiqar</p>
         </div>
@@ -696,7 +715,7 @@ footer .small{font-size:15px;margin-top:4px}
             </div>
             <div class="fc bk">
               <span class="ln"><svg aria-hidden="true"><use href="#iCal"/></svg><span><b>Friday, 19 November 2027</b></span></span>
-              <span class="ln"><svg aria-hidden="true"><use href="#iClk"/></svg><span>Arrival 7:30 PM · Rukhsati 10:30 PM</span></span>
+              <span class="ln"><svg aria-hidden="true"><use href="#iClk"/></svg><span>Arrival <span class="nw">7:30 PM</span> · Rukhsati <span class="nw">10:30 PM</span></span></span>
               <span class="ln"><svg aria-hidden="true"><use href="#iPin"/></svg><span>Shahi Darbar Marquee, Faisalabad</span></span>
               <a class="btn" href="https://maps.google.com/?q=Faisalabad" target="_blank" rel="noopener" tabindex="-1"><svg aria-hidden="true"><use href="#iPin"/></svg>MAP TO THE MARQUEE</a>
               <svg class="fturn" aria-hidden="true"><use href="#iTurn"/></svg>
@@ -1113,7 +1132,7 @@ document.addEventListener('keydown',function(e){if(!opened&&(e.key==='Enter'||e.
 /* ---------- scroll reveals + hero parallax ---------- */
 var rvs=[].slice.call(document.querySelectorAll('.rv'));
 if(RM||!('IntersectionObserver' in window)){rvs.forEach(function(r){r.classList.add('on');});}
-else{var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);}});},{threshold:0.15,rootMargin:'0px 0px -30px 0px'});
+else{var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);}});},{threshold:0.04,rootMargin:'0px 0px -4% 0px'});
   rvs.forEach(function(r){io.observe(r);});}
 var htxt=$('htxt'),ticking=false;
 function onScroll(){ticking=false;if(RM){return;}var y=window.scrollY,h=hero.offsetHeight;
