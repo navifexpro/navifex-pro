@@ -393,6 +393,18 @@ function wedding(req, env, url) {
   return env.ASSETS.fetch(new Request(new URL(to, url), req));
 }
 
+// Dr. Mahnoor (Dr. Man Ch) portfolio served on zpc.navifexpro.com from /zpc/ (static files).
+const ZPC_HOST = 'zpc.navifexpro.com';
+function zpc(req, env, url) {
+  const p = url.pathname;
+  let to = null;
+  if (p === '/' || p === '/index.html') to = '/zpc/';
+  else if (p.startsWith('/zpc-assets/')) to = '/zpc' + p;
+  else if (p.startsWith('/zpc/')) to = p;
+  if (!to) return new Response(null, { status: 302, headers: { Location: '/' } });
+  return env.ASSETS.fetch(new Request(new URL(to, url), req));
+}
+
 // navifexpro.com/admin (27 Nov 2026): the Navifex admin lives in the sufian-bot project
 // (bot.navifexpro.com/admin). This passes requests through so the address stays navifexpro.com/admin.
 const ADMIN_ORIGIN = 'https://bot.navifexpro.com';
@@ -434,6 +446,7 @@ export default {
     const url = new URL(req.url);
     let path = url.pathname;
     if (url.hostname === WEDDING_HOST) return wedding(req, env, url);
+    if (url.hostname === ZPC_HOST) return zpc(req, env, url);
     const inv = url.hostname.match(INVITE_HOST);
     if (inv) return invite(req, env, url, inv[1]);
     try {

@@ -19,6 +19,7 @@
     "/walima",
     "/walima/",
     "/w-assets/*",
+    "/zpc-assets/*",
     "/admin",
     "/admin/*",
     "/index.html"
