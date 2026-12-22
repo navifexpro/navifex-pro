@@ -356,21 +356,23 @@
     }
     .brand-sub {
       font-size: 0.68rem;
-      letter-spacing: 0.15em;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--ink-subtle);
       margin-top: 2px;
+      white-space: nowrap;
     }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 26px;
+      gap: 24px;
       list-style: none;
       margin: 0;
       padding: 0;
     }
     .nav-links a {
+      display: inline-block;
       font-size: 0.86rem;
       font-weight: 500;
       color: var(--ink-muted);
@@ -384,7 +386,8 @@
       left: 0;
       bottom: 0;
       width: 0;
-      height: 1.5px;
+      height: 2px;
+      border-radius: 2px;
       background: var(--terracotta);
       transition: width 0.25s var(--ease);
     }
@@ -634,17 +637,14 @@
       transform: scale(1.025);
     }
     .portrait-plaque {
-      position: absolute;
-      left: -18px;
-      bottom: 26px;
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(10px);
+      position: static;
+      margin-top: 16px;
+      background: var(--surface);
       border: 1px solid var(--border);
       border-left: 3px solid var(--gold);
       border-radius: 12px;
-      padding: 12px 16px;
-      box-shadow: var(--shadow-md);
-      max-width: 270px;
+      padding: 14px 18px;
+      box-shadow: var(--shadow-sm);
     }
     .portrait-plaque b {
       display: block;
@@ -749,16 +749,18 @@
       align-items: start;
     }
     .cred-badge {
-      width: 36px;
-      height: 36px;
+      width: 38px;
+      height: 38px;
       border-radius: 10px;
       background: var(--forest-soft);
       color: var(--forest);
-      display: grid;
-      place-items: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       font-family: var(--serif);
       font-weight: 700;
       font-size: 0.95rem;
+      line-height: 1;
       flex-shrink: 0;
     }
     .cred-list strong {
@@ -767,7 +769,7 @@
       color: var(--ink);
       line-height: 1.35;
     }
-    .cred-list span {
+    .cred-list div span {
       display: block;
       font-size: 0.82rem;
       color: var(--ink-subtle);
@@ -1042,6 +1044,7 @@
       width: 100%;
       height: 100%;
       object-fit: contain;
+      transform: scale(1.08);
     }
     .showcase-grid {
       display: grid;
@@ -1063,17 +1066,20 @@
       box-shadow: var(--shadow-md);
     }
     .showcase-media {
-      background: var(--bg-warm);
+      background: linear-gradient(180deg, #F6F1E8 0%, #EDE5D7 100%);
       aspect-ratio: 4 / 3;
+      padding: 14px;
       overflow: hidden;
       cursor: zoom-in;
       position: relative;
+      border-bottom: 1px solid var(--border);
     }
     .showcase-media img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
-      object-position: center 42%;
+      object-fit: contain;
+      object-position: center;
+      border-radius: 8px;
       transition: transform 0.6s var(--ease);
     }
     .showcase-card:hover .showcase-media img {
@@ -1177,13 +1183,15 @@
     .art-frame-inner {
       border-radius: 12px;
       overflow: hidden;
-      aspect-ratio: 4 / 5;
+      aspect-ratio: 3 / 4;
       cursor: zoom-in;
+      background: #0D1726;
     }
     .art-frame-inner img {
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: center;
       transition: transform 0.7s var(--ease);
     }
     .art-frame:hover .art-frame-inner img {
@@ -1192,11 +1200,13 @@
     .art-caption {
       margin-top: 12px;
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
+      gap: 4px 12px;
       font-size: 0.78rem;
       color: var(--gold-light);
-      letter-spacing: 0.06em;
+      letter-spacing: 0.05em;
     }
     .art-details h2 {
       font-size: clamp(2.1rem, 4.2vw, 3.35rem);
@@ -1259,8 +1269,9 @@
       font-size: 1.45rem;
       color: var(--forest-deep);
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
-      gap: 10px;
+      gap: 8px 10px;
     }
     .impact-card h3 span {
       font-family: var(--sans);
@@ -1401,6 +1412,7 @@
       background: var(--bg-warm);
       overflow: hidden;
       position: relative;
+      border-bottom: 1px solid var(--border);
     }
     .media-thumb img {
       width: 100%;
@@ -1410,8 +1422,8 @@
       transition: transform 0.55s var(--ease);
     }
     .media-thumb--contain {
-      background: #FFFFFF;
-      padding: 8px;
+      background: #F7F4EE;
+      padding: 10px;
     }
     .media-thumb--contain img {
       object-fit: contain;
@@ -1420,33 +1432,30 @@
     [data-lightbox] {
       position: relative;
     }
-    [data-lightbox]::after {
-      content: "⤢";
-      position: absolute;
-      right: 12px;
-      bottom: 12px;
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      background: rgba(15, 49, 40, 0.72);
-      color: #FBF8F3;
-      display: grid;
-      place-items: center;
-      font-size: 0.85rem;
-      opacity: 0;
-      transform: scale(0.9);
-      transition: opacity 0.25s ease, transform 0.25s var(--ease);
-      pointer-events: none;
-    }
-    [data-lightbox]:hover::after,
-    [data-lightbox]:focus-visible::after {
-      opacity: 1;
-      transform: scale(1);
-    }
-    .media-tile[data-lightbox]::after {
-      bottom: auto;
-      top: 10px;
-      right: 10px;
+    @media (hover: hover) {
+      [data-lightbox]::after {
+        content: "⤢";
+        position: absolute;
+        right: 10px;
+        top: 10px;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        background: rgba(15, 49, 40, 0.78);
+        color: #FBF8F3;
+        display: grid;
+        place-items: center;
+        font-size: 0.82rem;
+        opacity: 0;
+        transform: scale(0.9);
+        transition: opacity 0.22s ease, transform 0.22s var(--ease);
+        pointer-events: none;
+      }
+      [data-lightbox]:hover::after,
+      [data-lightbox]:focus-visible::after {
+        opacity: 1;
+        transform: scale(1);
+      }
     }
     .media-tile:hover .media-thumb img {
       transform: scale(1.04);
@@ -1534,32 +1543,18 @@
       margin-top: 20px;
     }
     .back-to-top {
-      position: fixed;
-      right: 20px;
-      bottom: 22px;
-      z-index: 80;
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      border: 1px solid rgba(223, 194, 133, 0.55);
-      background: var(--forest);
-      color: var(--bg);
-      display: grid;
-      place-items: center;
-      box-shadow: var(--shadow-md);
-      opacity: 0;
-      transform: translateY(12px);
-      pointer-events: none;
-      transition: opacity 0.25s ease, transform 0.25s var(--ease), background 0.2s ease;
+      display: none;
     }
-    .back-to-top.show {
-      opacity: 1;
-      transform: translateY(0);
-      pointer-events: auto;
+    .footer-top-link {
+      color: var(--gold-light);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      transition: opacity 0.2s ease;
     }
-    .back-to-top:hover {
-      background: var(--forest-deep);
-      transform: translateY(-2px);
+    .footer-top-link:hover {
+      opacity: 0.85;
     }
     .contact-dual {
       display: grid;
@@ -1644,11 +1639,17 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 13px 15px;
+      min-width: 0;
+      overflow: hidden;
+      padding: 13px 14px;
       border-radius: var(--radius-sm);
       background: var(--bg);
       border: 1px solid var(--border);
       transition: background 0.2s ease, border-color 0.2s ease, transform 0.22s var(--ease);
+    }
+    .social-link > div {
+      min-width: 0;
+      flex: 1;
     }
     .social-link:hover {
       background: var(--forest-soft);
@@ -1659,13 +1660,19 @@
       display: block;
       font-size: 0.88rem;
       color: var(--forest-deep);
-      line-height: 1.2;
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .social-link span {
       display: block;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       color: var(--ink-subtle);
       margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .social-arrow {
       color: var(--terracotta);
@@ -1772,11 +1779,11 @@
     .reveal {
       opacity: 1;
       transform: none;
-      transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
+      transition: opacity 0.42s var(--ease), transform 0.42s var(--ease);
     }
     .js .reveal.pending {
       opacity: 0;
-      transform: translateY(18px);
+      transform: translateY(14px);
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -1797,10 +1804,6 @@
       .hero-visual {
         max-width: 390px;
         order: -1;
-      }
-      .portrait-plaque {
-        left: 12px;
-        bottom: 14px;
       }
       .showcase-grid {
         grid-template-columns: 1fr;
@@ -1849,22 +1852,17 @@
         grid-template-columns: 1fr;
       }
       .media-gallery {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 12px;
+        grid-template-columns: 1fr;
+        gap: 16px;
       }
       .media-meta {
-        padding: 11px 12px;
+        padding: 14px 16px;
       }
       .media-meta strong {
-        font-size: 1rem;
+        font-size: 1.12rem;
       }
       .hero-actions .btn {
         width: 100%;
-      }
-      .portrait-plaque {
-        position: static;
-        margin-top: 14px;
-        max-width: none;
       }
       .footer-inner {
         flex-direction: column;
@@ -1883,7 +1881,7 @@
         <span class="brand-monogram" aria-hidden="true">DM</span>
         <span class="brand-text">
           <span class="brand-name">Dr. Mahnoor</span>
-          <span class="brand-sub">Senior Physiotherapist · Portfolio</span>
+          <span class="brand-sub">Official Portfolio</span>
         </span>
       </a>
 
@@ -1991,7 +1989,7 @@
           </div>
           <div class="portrait-plaque">
             <b>Zubaida's Physio Clinic &amp; SM Ayurveda</b>
-            <small>Women's Health Specialist · Kharian &amp; Global Online Consultations</small>
+            <small>Women's Health Specialist · Kharian &amp; Online Care</small>
           </div>
         </div>
       </div>
@@ -2325,9 +2323,9 @@
             </article>
 
             <article class="impact-card">
-              <h3>Zubaida Women's Support Project <span>Founder</span></h3>
+              <h3>Pro-Bono Community Care <span>Kharian</span></h3>
               <p>
-                A community upliftment initiative named in tribute to her maternal grandmother, focused on women's <strong>education, healthcare, free mental-health meditation sessions, and small-business empowerment</strong>—alongside free treatments and medications at ZPC Clinic for those in need.
+                Extending compassionate care beyond paying clinics through <strong>free physiotherapy treatments and medications</strong> at Zubaida's Physio Clinic for underserved patients, alongside <strong>free guided meditation sessions</strong> supporting women's mental health.
               </p>
             </article>
           </div>
@@ -2337,19 +2335,19 @@
               <img src="zpc-assets/zubaida-project-emblem.jpg" alt="Zubaida Women's Support Project Emblem" width="614" height="613" decoding="async">
             </div>
             <h3>Zubaida Women's Support Project</h3>
-            <div class="welfare-role">Education · Health · Women's Upliftment</div>
+            <div class="welfare-role">Founder · Women's Upliftment Initiative</div>
             <p>
-              “Hope. Help. Rebuild.” Turning compassion into lasting community support across Kharian, Gujrat, and beyond.
+              Named in tribute to her maternal grandmother, turning compassion into lasting opportunity across Kharian, Gujrat, and beyond.
             </p>
             <div class="hero-badge-box">
-              <b>Recognized as “Gujrat Hero”</b>
+              <b>Hope · Help · Rebuild</b>
               <small>
-                Honored with the Flood Relief Appreciation Award and heartfelt community gratitude for her courageous, selfless welfare service during the floods.
+                Focused on women's education, accessible healthcare, small-business empowerment, and sustained support for flood-affected families.
               </small>
             </div>
             <div class="welfare-cta">
               <a href="https://www.instagram.com/zubaida_womens_support_project/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
-                Follow @zubaida_womens_support_project
+                Follow Project on Instagram ↗
               </a>
             </div>
           </aside>
@@ -2361,7 +2359,7 @@
     <section class="section-warm" id="media">
       <div class="container">
         <div class="section-head center reveal">
-          <span class="eyebrow">Press, Broadcast &amp; Recognition</span>
+          <span class="eyebrow">Press &amp; Recognition</span>
           <h2>Media Appearances &amp; <em>Honors</em></h2>
           <p>
             A trusted national voice on women's health, holistic wellness, physiotherapy, and humanitarian leadership across Pakistani television, print magazines, and digital platforms.
@@ -2467,7 +2465,7 @@
         <!-- YouTube Educational Series -->
         <div class="youtube-strip reveal">
           <div>
-            <span class="eyebrow eyebrow-light">YouTube · 10.4K+ Subscribers · 138 Videos</span>
+            <span class="eyebrow eyebrow-light">YouTube · 10.4K+ Subscribers</span>
             <h3>Health Education, Podcasts &amp; Guided Meditation</h3>
             <p>
               Watch Dr. Mahnoor's educational talks including <em>Breaking the Silence on Urine Incontinence</em>, <em>SehatMand Aurat, Khushhal Ghar</em>, <em>Skin &amp; Women's Wellness</em>, and her 10-day guided meditation series.
@@ -2485,7 +2483,7 @@
       <div class="container">
         <div class="section-head reveal">
           <span class="eyebrow">Get in Touch</span>
-          <h2>Connect with <em>Dr. Mahnoor</em></h2>
+          <h2>Connect with <em>Dr.&nbsp;Mahnoor</em></h2>
           <p>
             For clinical consultations, speaking invitations, media interviews, welfare collaborations, or professional inquiries, please reach out through her official channels below.
           </p>
@@ -2554,7 +2552,7 @@
               <a class="social-link" href="https://www.instagram.com/_zpc__/" target="_blank" rel="noopener noreferrer">
                 <div>
                   <b>Instagram · Main &amp; ZPC</b>
-                  <span>@_zpc__ · 10.6K+ followers</span>
+                  <span>@_zpc__ · 10.6K</span>
                 </div>
                 <span class="social-arrow" aria-hidden="true">↗</span>
               </a>
@@ -2562,7 +2560,7 @@
               <a class="social-link" href="https://www.youtube.com/@Mahnoorch" target="_blank" rel="noopener noreferrer">
                 <div>
                   <b>YouTube Channel</b>
-                  <span>@Mahnoorch · 10.4K+ subscribers</span>
+                  <span>@Mahnoorch · 10.4K</span>
                 </div>
                 <span class="social-arrow" aria-hidden="true">↗</span>
               </a>
@@ -2578,7 +2576,7 @@
               <a class="social-link" href="https://www.instagram.com/art_nouveau12/" target="_blank" rel="noopener noreferrer">
                 <div>
                   <b>Islamic Calligraphy</b>
-                  <span>@art_nouveau12 · 8.5K+ followers</span>
+                  <span>@art_nouveau12 · 8.5K</span>
                 </div>
                 <span class="social-arrow" aria-hidden="true">↗</span>
               </a>
@@ -2630,17 +2628,13 @@
       </div>
       <div class="footer-meta">
         <span>© <span id="year">2026</span> Dr. Mahnoor. All rights reserved.</span>
+        <a class="footer-top-link" href="#top">Back to top ↑</a>
         <a class="navifex-credit" href="https://navifexpro.com" target="_blank" rel="noopener noreferrer">
           Crafted by <strong>Navifex Pro</strong>
         </a>
       </div>
     </div>
   </footer>
-
-  <!-- Back to Top -->
-  <button class="back-to-top" id="backToTop" type="button" aria-label="Back to top">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 15l-6-6-6 6"/></svg>
-  </button>
 
   <!-- Lightbox Modal -->
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image Preview" aria-hidden="true">
@@ -2657,32 +2651,24 @@
       var yr = document.getElementById('year');
       if (yr) yr.textContent = new Date().getFullYear();
 
-      // Sticky header shadow + Back to top
+      // Sticky header shadow
       var header = document.getElementById('siteHeader');
-      var topBtn = document.getElementById('backToTop');
       window.addEventListener('scroll', function () {
-        var y = window.scrollY;
-        if (header) header.classList.toggle('scrolled', y > 12);
-        if (topBtn) topBtn.classList.toggle('show', y > 520);
+        if (header) header.classList.toggle('scrolled', window.scrollY > 12);
       }, { passive: true });
-      if (topBtn) {
-        topBtn.addEventListener('click', function () {
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        });
-      }
 
       // Scroll-spy active nav link
       var navAnchors = document.querySelectorAll('.nav-links a[href^="#"], .drawer-nav a[href^="#"]');
       var trackedSections = document.querySelectorAll('main section[id]');
+      function setActiveNav(id) {
+        navAnchors.forEach(function (a) {
+          a.classList.toggle('active', a.getAttribute('href') === id);
+        });
+      }
       if ('IntersectionObserver' in window && trackedSections.length) {
         var spy = new IntersectionObserver(function (entries) {
           entries.forEach(function (entry) {
-            if (entry.isIntersecting) {
-              var id = '#' + entry.target.id;
-              navAnchors.forEach(function (a) {
-                a.classList.toggle('active', a.getAttribute('href') === id);
-              });
-            }
+            if (entry.isIntersecting) setActiveNav('#' + entry.target.id);
           });
         }, { rootMargin: '-32% 0px -58% 0px', threshold: 0 });
         trackedSections.forEach(function (sec) { spy.observe(sec); });
@@ -2712,7 +2698,11 @@
           if (e.target === drawer) setDrawer(false);
         });
         drawer.querySelectorAll('a').forEach(function (a) {
-          a.addEventListener('click', function () { setDrawer(false); });
+          a.addEventListener('click', function () {
+            var href = a.getAttribute('href');
+            if (href && href.startsWith('#')) setActiveNav(href);
+            setDrawer(false);
+          });
         });
       }
 
@@ -2781,7 +2771,7 @@
               io.unobserve(entry.target);
             }
           });
-        }, { threshold: 0.04, rootMargin: '0px 0px 80px 0px' });
+        }, { threshold: 0.02, rootMargin: '0px 0px 220px 0px' });
         reveals.forEach(function (el) { if (el.classList.contains('pending')) io.observe(el); });
         window.addEventListener('scroll', showVisible, { passive: true });
         window.addEventListener('hashchange', function () { setTimeout(showVisible, 80); });
