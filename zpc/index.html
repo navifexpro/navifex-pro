@@ -9,10 +9,14 @@
 
   <!-- Open Graph / Social Preview -->
   <meta property="og:type" content="profile">
+  <meta property="og:site_name" content="Dr. Mahnoor — Official Portfolio">
   <meta property="og:title" content="Dr. Mahnoor — Official Portfolio">
   <meta property="og:description" content="Senior Physiotherapist (11+ years in Urogynecology Rehabilitation) · Former Principal Practitioner at Shifa International Hospital · Founder Zubaida's Physio Clinic · CEO SM Ayurveda · Islamic Calligrapher &amp; Humanitarian.">
   <meta property="og:url" content="https://zpc.navifexpro.com/">
   <meta property="og:image" content="https://zpc.navifexpro.com/zpc-assets/dr-mahnoor-portrait.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="1600">
+  <meta property="og:image:alt" content="Portrait of Dr. Mahnoor, Senior Physiotherapist and CEO of SM Ayurveda">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Dr. Mahnoor — Official Portfolio">
   <meta name="twitter:description" content="Senior Physiotherapist, CEO of SM Ayurveda, Founder of Zubaida's Physio Clinic, Islamic Calligrapher &amp; Humanitarian.">
@@ -77,8 +81,8 @@
       --gold: #B99142;
       --gold-light: #DFC285;
       --ink: #172521;
-      --ink-muted: #4E615B;
-      --ink-subtle: #6F807A;
+      --ink-muted: #465953;
+      --ink-subtle: #556761;
       --border: rgba(20, 66, 54, 0.12);
       --border-strong: rgba(20, 66, 54, 0.22);
       --shadow-sm: 0 4px 18px rgba(15, 49, 40, 0.05);
@@ -126,6 +130,14 @@
     button {
       font-family: inherit;
       cursor: pointer;
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    [tabindex]:focus-visible {
+      outline: 2.5px solid var(--gold);
+      outline-offset: 3px;
+      border-radius: 6px;
     }
 
     .skip-link {
@@ -478,7 +490,8 @@
       color: var(--ink);
       transition: background 0.2s ease, color 0.2s ease;
     }
-    .drawer-nav a:hover {
+    .drawer-nav a:hover,
+    .drawer-nav a.active {
       background: var(--bg-warm);
       color: var(--forest);
     }
@@ -659,6 +672,16 @@
       grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
       gap: clamp(32px, 5vw, 64px);
       align-items: start;
+    }
+    .about-heading {
+      font-size: clamp(2.1rem, 4.2vw, 3.25rem);
+      margin-top: 12px;
+      margin-bottom: 22px;
+    }
+    .about-heading em {
+      color: var(--forest);
+      font-style: italic;
+      font-weight: 500;
     }
     .about-prose p {
       margin: 0 0 18px;
@@ -879,7 +902,7 @@
       margin-bottom: 12px;
       border: 1px solid var(--border);
     }
-    .specialty-card h4 {
+    .specialty-card h3 {
       font-size: 1.24rem;
       color: var(--forest-deep);
     }
@@ -1030,8 +1053,8 @@
       border: 1px solid var(--border);
       border-radius: var(--radius);
       overflow: hidden;
-      display: grid;
-      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+      display: flex;
+      flex-direction: column;
       box-shadow: var(--shadow-sm);
       transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
     }
@@ -1041,7 +1064,7 @@
     }
     .showcase-media {
       background: var(--bg-warm);
-      min-height: 290px;
+      aspect-ratio: 4 / 3;
       overflow: hidden;
       cursor: zoom-in;
       position: relative;
@@ -1050,6 +1073,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: center 42%;
       transition: transform 0.6s var(--ease);
     }
     .showcase-card:hover .showcase-media img {
@@ -1122,7 +1146,8 @@
 
     /* Deep Forest Editorial Band: Islamic Calligraphy */
     .section-dark {
-      background:
+      background-color: #0F3128;
+      background-image:
         radial-gradient(600px 380px at 12% 18%, rgba(185, 145, 66, 0.16), transparent 70%),
         linear-gradient(160deg, #12362C 0%, #0D2720 100%);
       color: var(--bg);
@@ -1356,6 +1381,7 @@
       margin-bottom: 42px;
     }
     .media-tile {
+      margin: 0;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
@@ -1374,6 +1400,7 @@
       aspect-ratio: 4 / 5;
       background: var(--bg-warm);
       overflow: hidden;
+      position: relative;
     }
     .media-thumb img {
       width: 100%;
@@ -1381,6 +1408,45 @@
       object-fit: cover;
       object-position: center top;
       transition: transform 0.55s var(--ease);
+    }
+    .media-thumb--contain {
+      background: #FFFFFF;
+      padding: 8px;
+    }
+    .media-thumb--contain img {
+      object-fit: contain;
+      object-position: center;
+    }
+    [data-lightbox] {
+      position: relative;
+    }
+    [data-lightbox]::after {
+      content: "⤢";
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: rgba(15, 49, 40, 0.72);
+      color: #FBF8F3;
+      display: grid;
+      place-items: center;
+      font-size: 0.85rem;
+      opacity: 0;
+      transform: scale(0.9);
+      transition: opacity 0.25s ease, transform 0.25s var(--ease);
+      pointer-events: none;
+    }
+    [data-lightbox]:hover::after,
+    [data-lightbox]:focus-visible::after {
+      opacity: 1;
+      transform: scale(1);
+    }
+    .media-tile[data-lightbox]::after {
+      bottom: auto;
+      top: 10px;
+      right: 10px;
     }
     .media-tile:hover .media-thumb img {
       transform: scale(1.04);
@@ -1415,7 +1481,7 @@
       gap: 28px;
       box-shadow: var(--shadow-sm);
     }
-    .press-group h4 {
+    .press-group h3 {
       font-family: var(--sans);
       font-size: 0.72rem;
       font-weight: 700;
@@ -1464,7 +1530,42 @@
       max-width: 60ch;
     }
 
-    /* Contact & Channels */
+    .welfare-cta {
+      margin-top: 20px;
+    }
+    .back-to-top {
+      position: fixed;
+      right: 20px;
+      bottom: 22px;
+      z-index: 80;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(223, 194, 133, 0.55);
+      background: var(--forest);
+      color: var(--bg);
+      display: grid;
+      place-items: center;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s var(--ease), background 0.2s ease;
+    }
+    .back-to-top.show {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+    .back-to-top:hover {
+      background: var(--forest-deep);
+      transform: translateY(-2px);
+    }
+    .contact-dual {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
     .contact-grid {
       display: grid;
       grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
@@ -1738,12 +1839,11 @@
       .social-grid {
         grid-template-columns: 1fr;
       }
-      .showcase-card {
-        grid-template-columns: 1fr;
-      }
       .showcase-media {
-        min-height: 260px;
-        max-height: 360px;
+        aspect-ratio: 4 / 3;
+      }
+      .contact-dual {
+        grid-template-columns: 1fr;
       }
       .honors-grid {
         grid-template-columns: 1fr;
@@ -1799,7 +1899,7 @@
         </ul>
       </nav>
 
-      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileDrawer">
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileDrawer">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
           <line x1="3" y1="7" x2="21" y2="7"></line>
           <line x1="3" y1="12" x2="21" y2="12"></line>
@@ -1815,7 +1915,7 @@
       <div>
         <div class="drawer-head">
           <span class="brand-name">Dr. Mahnoor</span>
-          <button class="drawer-close" id="drawerClose" aria-label="Close menu">
+          <button class="drawer-close" id="drawerClose" type="button" aria-label="Close menu">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
               <line x1="18" y1="6" x2="6" y2="18"></line>
               <line x1="6" y1="6" x2="18" y2="18"></line>
@@ -1903,8 +2003,8 @@
         <div class="about-grid">
           <div class="about-prose reveal">
             <span class="eyebrow">Biography &amp; Legacy</span>
-            <h2 style="font-size: clamp(2.1rem, 4.2vw, 3.25rem); margin-top: 12px; margin-bottom: 22px;">
-              A Life Dedicated to <em style="color: var(--forest); font-style: italic; font-weight: 500;">Women's Health, Holistic Healing &amp; Empowerment</em>
+            <h2 class="about-heading">
+              A Life Dedicated to <em>Women's Health, Holistic Healing &amp; Empowerment</em>
             </h2>
 
             <p>
@@ -1957,7 +2057,7 @@
             </ul>
 
             <div class="zpc-clinic-banner">
-              <img src="zpc-assets/zpc-logo.jpg" alt="Zubaida's Physio Clinic emblem" width="120" height="120">
+              <img src="zpc-assets/zpc-logo.jpg" alt="Zubaida's Physio Clinic emblem" width="1080" height="1080" decoding="async">
               <div>
                 <b>Zubaida's Physio Clinic (ZPC)</b>
                 <small>Kharian, Punjab · Named in honor of her grandmother's enduring legacy of care.</small>
@@ -2014,7 +2114,7 @@
               <div class="spec-icon" aria-hidden="true">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-4.5-7-10.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 7 3.5C19 16.5 12 21 12 21z"/></svg>
               </div>
-              <h4>Urogynecology &amp; Pelvic Floor Rehab</h4>
+              <h3>Urogynecology &amp; Pelvic Floor Rehab</h3>
               <p>Specialized rehabilitation for urinary incontinence, pelvic floor dysfunction, vaginal prolapse support, and postnatal recovery.</p>
             </div>
 
@@ -2022,7 +2122,7 @@
               <div class="spec-icon" aria-hidden="true">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="7" r="4"/><path d="M5.5 21a6.5 6.5 0 0 1 13 0"/></svg>
               </div>
-              <h4>Women's Health &amp; Obstetrics PT</h4>
+              <h3>Women's Health &amp; Obstetrics PT</h3>
               <p>Compassionate prenatal and postnatal care, pregnancy-related sciatica relief, and healthy ageing physiotherapy for women.</p>
             </div>
 
@@ -2030,7 +2130,7 @@
               <div class="spec-icon" aria-hidden="true">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v18M4 12h16M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>
               </div>
-              <h4>Yoga &amp; Guided Meditation</h4>
+              <h3>Yoga &amp; Guided Meditation</h3>
               <p>India-certified therapeutic yoga, calm breathwork, and free community meditation sessions for stress relief and emotional balance.</p>
             </div>
 
@@ -2038,7 +2138,7 @@
               <div class="spec-icon" aria-hidden="true">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
               </div>
-              <h4>Sports &amp; Musculoskeletal Rehab</h4>
+              <h3>Sports &amp; Musculoskeletal Rehab</h3>
               <p>Manual therapy, dry needling, Kinesio taping, soft tissue mobilization, and injury recovery for active lifestyles.</p>
             </div>
           </div>
@@ -2047,7 +2147,7 @@
         <!-- World Physiotherapy Day Feature -->
         <div class="wpd-feature reveal">
           <div class="wpd-img" data-lightbox="zpc-assets/wpd-2026-group.jpg" data-caption="Dr. Mahnoor celebrating World Physiotherapy Day 2026 with fellow physical therapists in Islamabad">
-            <img src="zpc-assets/wpd-2026-group.jpg" alt="Dr. Mahnoor with colleagues at World Physiotherapy Day 2026">
+            <img src="zpc-assets/wpd-2026-group.jpg" alt="Dr. Mahnoor with colleagues at World Physiotherapy Day 2026" width="1205" height="631" decoding="async">
           </div>
           <div class="wpd-copy">
             <span class="eyebrow">Community &amp; Education</span>
@@ -2062,7 +2162,7 @@
         <div class="reviews-wrap reveal">
           <div class="reviews-header">
             <h3>Patient Voices</h3>
-            <a class="rating-pill" href="https://www.marham.pk/online-consultation/physiotherapist/kharian/mahnoor-ali-pt-21189" target="_blank" rel="noopener">
+            <a class="rating-pill" href="https://www.marham.pk/online-consultation/physiotherapist/kharian/mahnoor-ali-pt-21189" target="_blank" rel="noopener noreferrer">
               ★ 5.0 / 5 · 100% Satisfaction on Marham
             </a>
           </div>
@@ -2100,7 +2200,7 @@
       <div class="container">
         <div class="section-head center reveal">
           <div class="sm-brand-mark">
-            <img src="zpc-assets/sm-ayurveda-logo.jpg" alt="SM Ayurveda — Salik's Ayurveda by Dr. Mahnoor logo" width="264" height="264">
+            <img src="zpc-assets/sm-ayurveda-logo.jpg" alt="SM Ayurveda — Salik's Ayurveda by Dr. Mahnoor logo" width="1600" height="1600" decoding="async">
           </div>
           <span class="eyebrow">Entrepreneurial Venture</span>
           <h2>The Brain Behind <em>SM Ayurveda</em></h2>
@@ -2112,7 +2212,7 @@
         <div class="showcase-grid">
           <article class="showcase-card reveal">
             <div class="showcase-media" data-lightbox="zpc-assets/sm-vaginal-spray.jpg" data-caption="SM Ayurveda — Chemical-Free Vaginal Herbal Spray (A First in Pakistan)">
-              <img src="zpc-assets/sm-vaginal-spray.jpg" alt="SM Ayurveda Vaginal Herbal Spray — 100% Natural Chemical-Free Formulation">
+              <img src="zpc-assets/sm-vaginal-spray.jpg" alt="SM Ayurveda Vaginal Herbal Spray — 100% Natural Chemical-Free Formulation" width="960" height="1280" decoding="async">
             </div>
             <div class="showcase-body">
               <span class="showcase-tag">A First in Pakistan</span>
@@ -2130,7 +2230,7 @@
 
           <article class="showcase-card reveal">
             <div class="showcase-media" data-lightbox="zpc-assets/sm-aloe-oil.jpg" data-caption="SM Ayurveda — Aloe Vera Herbal Oil (100% Natural Botanical Formulation)">
-              <img src="zpc-assets/sm-aloe-oil.jpg" alt="SM Ayurveda Aloe Vera Herbal Oil — 100% Natural Home-Made Botanical Oil">
+              <img src="zpc-assets/sm-aloe-oil.jpg" alt="SM Ayurveda Aloe Vera Herbal Oil — 100% Natural Home-Made Botanical Oil" width="718" height="1280" decoding="async">
             </div>
             <div class="showcase-body">
               <span class="showcase-tag">100% Natural Botanical</span>
@@ -2149,7 +2249,7 @@
 
         <p class="sm-note reveal">
           Portfolio showcase only · Follow botanical education and updates at
-          <a href="https://www.instagram.com/sm_ayurveda/" target="_blank" rel="noopener">@sm_ayurveda</a>
+          <a href="https://www.instagram.com/sm_ayurveda/" target="_blank" rel="noopener noreferrer">@sm_ayurveda</a>
         </p>
       </div>
     </section>
@@ -2160,7 +2260,7 @@
         <div class="art-grid">
           <div class="art-frame reveal">
             <div class="art-frame-inner" data-lightbox="zpc-assets/calligraphy-art.jpg" data-caption="“Guide Us To The Straight Path” — Gold Acrylic Islamic Calligraphy on 24×24 Round Canvas by Dr. Mahnoor (@art_nouveau12)">
-              <img src="zpc-assets/calligraphy-art.jpg" alt="Gold-on-navy Islamic calligraphy canvas painting by Dr. Mahnoor">
+              <img src="zpc-assets/calligraphy-art.jpg" alt="Gold-on-navy Islamic calligraphy canvas painting by Dr. Mahnoor" width="1704" height="3024" decoding="async">
             </div>
             <div class="art-caption">
               <span>“Guide Us To The Straight Path”</span>
@@ -2189,7 +2289,7 @@
               </div>
             </div>
 
-            <a href="https://www.instagram.com/art_nouveau12/" target="_blank" rel="noopener" class="btn btn-gold">
+            <a href="https://www.instagram.com/art_nouveau12/" target="_blank" rel="noopener noreferrer" class="btn btn-gold">
               Explore Gallery on @art_nouveau12 →
             </a>
           </div>
@@ -2234,7 +2334,7 @@
 
           <aside class="welfare-spotlight reveal">
             <div class="welfare-emblem">
-              <img src="zpc-assets/zubaida-project-emblem.jpg" alt="Zubaida Women's Support Project Emblem">
+              <img src="zpc-assets/zubaida-project-emblem.jpg" alt="Zubaida Women's Support Project Emblem" width="614" height="613" decoding="async">
             </div>
             <h3>Zubaida Women's Support Project</h3>
             <div class="welfare-role">Education · Health · Women's Upliftment</div>
@@ -2247,8 +2347,8 @@
                 Honored with the Flood Relief Appreciation Award and heartfelt community gratitude for her courageous, selfless welfare service during the floods.
               </small>
             </div>
-            <div style="margin-top: 20px;">
-              <a href="https://www.instagram.com/zubaida_womens_support_project/" target="_blank" rel="noopener" class="btn btn-outline">
+            <div class="welfare-cta">
+              <a href="https://www.instagram.com/zubaida_womens_support_project/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
                 Follow @zubaida_womens_support_project
               </a>
             </div>
@@ -2297,9 +2397,9 @@
 
         <!-- Visual Media Gallery -->
         <div class="media-gallery reveal">
-          <figure class="media-tile" style="margin:0;" data-lightbox="zpc-assets/tv-roze-morning-show.jpg" data-caption="Dr. Mahnoor on Live Morning Show with Samia — Roze TV">
+          <figure class="media-tile" data-lightbox="zpc-assets/tv-roze-morning-show.jpg" data-caption="Dr. Mahnoor on Live Morning Show with Samia — Roze TV">
             <div class="media-thumb">
-              <img src="zpc-assets/tv-roze-morning-show.jpg" alt="Dr. Mahnoor live morning show appearance on Roze TV">
+              <img src="zpc-assets/tv-roze-morning-show.jpg" alt="Dr. Mahnoor live morning show appearance on Roze TV" width="640" height="1136" decoding="async">
             </div>
             <figcaption class="media-meta">
               <small>Live Television</small>
@@ -2307,9 +2407,9 @@
             </figcaption>
           </figure>
 
-          <figure class="media-tile" style="margin:0;" data-lightbox="zpc-assets/tv-such-news.jpg" data-caption="Dr. Mahnoor on Such News HD Live Morning Show with Harmeet Singh">
-            <div class="media-thumb">
-              <img src="zpc-assets/tv-such-news.jpg" alt="Dr. Mahnoor guest appearance on Such News HD with Harmeet Singh">
+          <figure class="media-tile" data-lightbox="zpc-assets/tv-such-news.jpg" data-caption="Dr. Mahnoor on Such News HD Live Morning Show with Harmeet Singh">
+            <div class="media-thumb media-thumb--contain">
+              <img src="zpc-assets/tv-such-news.jpg" alt="Dr. Mahnoor guest appearance on Such News HD with Harmeet Singh" width="1080" height="1080" decoding="async">
             </div>
             <figcaption class="media-meta">
               <small>National Broadcast</small>
@@ -2317,9 +2417,9 @@
             </figcaption>
           </figure>
 
-          <figure class="media-tile" style="margin:0;" data-lightbox="zpc-assets/press-pakistan-stories.jpg" data-caption="The Pakistan Stories — Editorial Spotlight on Dr. Mahnoor">
+          <figure class="media-tile" data-lightbox="zpc-assets/press-pakistan-stories.jpg" data-caption="The Pakistan Stories — Editorial Spotlight on Dr. Mahnoor">
             <div class="media-thumb">
-              <img src="zpc-assets/press-pakistan-stories.jpg" alt="Dr. Mahnoor featured in The Pakistan Stories">
+              <img src="zpc-assets/press-pakistan-stories.jpg" alt="Dr. Mahnoor featured in The Pakistan Stories" width="1080" height="1351" decoding="async">
             </div>
             <figcaption class="media-meta">
               <small>Editorial Feature</small>
@@ -2327,9 +2427,9 @@
             </figcaption>
           </figure>
 
-          <figure class="media-tile" style="margin:0;" data-lightbox="zpc-assets/press-loop-editorial.jpg" data-caption="LOOP | Brands X Creators — Medical &amp; Health Creator Feature">
+          <figure class="media-tile" data-lightbox="zpc-assets/press-loop-editorial.jpg" data-caption="LOOP | Brands X Creators — Medical &amp; Health Creator Feature">
             <div class="media-thumb">
-              <img src="zpc-assets/press-loop-editorial.jpg" alt="Dr. Mahnoor Chaudhary featured by LOOP Medical and Health">
+              <img src="zpc-assets/press-loop-editorial.jpg" alt="Dr. Mahnoor Chaudhary featured by LOOP Medical and Health" width="1350" height="1687" decoding="async">
             </div>
             <figcaption class="media-meta">
               <small>Creator Spotlight</small>
@@ -2341,7 +2441,7 @@
         <!-- Press Wall -->
         <div class="press-wall reveal">
           <div class="press-group">
-            <h4>Television &amp; Broadcast Networks</h4>
+            <h3>Television &amp; Broadcast Networks</h3>
             <div class="press-pills">
               <span>Roze TV</span>
               <span>Such News HD</span>
@@ -2351,7 +2451,7 @@
             </div>
           </div>
           <div class="press-group">
-            <h4>Featured Publications &amp; Platforms</h4>
+            <h3>Featured Publications &amp; Platforms</h3>
             <div class="press-pills">
               <span>A Dot International</span>
               <span>Factnama</span>
@@ -2373,7 +2473,7 @@
               Watch Dr. Mahnoor's educational talks including <em>Breaking the Silence on Urine Incontinence</em>, <em>SehatMand Aurat, Khushhal Ghar</em>, <em>Skin &amp; Women's Wellness</em>, and her 10-day guided meditation series.
             </p>
           </div>
-          <a href="https://www.youtube.com/@Mahnoorch" target="_blank" rel="noopener" class="btn btn-gold">
+          <a href="https://www.youtube.com/@Mahnoorch" target="_blank" rel="noopener noreferrer" class="btn btn-gold">
             Visit YouTube @Mahnoorch →
           </a>
         </div>
@@ -2393,15 +2493,27 @@
 
         <div class="contact-grid">
           <div class="contact-list reveal">
-            <a class="contact-item" href="tel:+923476223509">
-              <span class="contact-icon" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.86 19.86 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.86 19.86 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-              </span>
-              <span>
-                <small>Phone &amp; WhatsApp</small>
-                <strong>+92 347 6223509</strong>
-              </span>
-            </a>
+            <div class="contact-dual">
+              <a class="contact-item" href="tel:+923476223509">
+                <span class="contact-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.86 19.86 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.86 19.86 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                </span>
+                <span>
+                  <small>Call Direct</small>
+                  <strong>+92 347 6223509</strong>
+                </span>
+              </a>
+
+              <a class="contact-item" href="https://wa.me/923476223509" target="_blank" rel="noopener noreferrer">
+                <span class="contact-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                </span>
+                <span>
+                  <small>WhatsApp</small>
+                  <strong>Message Now</strong>
+                </span>
+              </a>
+            </div>
 
             <a class="contact-item" href="mailto:smayurveda586@gmail.com">
               <span class="contact-icon" aria-hidden="true">
@@ -2413,7 +2525,7 @@
               </span>
             </a>
 
-            <a class="contact-item" href="https://www.marham.pk/online-consultation/physiotherapist/kharian/mahnoor-ali-pt-21189" target="_blank" rel="noopener">
+            <a class="contact-item" href="https://www.marham.pk/online-consultation/physiotherapist/kharian/mahnoor-ali-pt-21189" target="_blank" rel="noopener noreferrer">
               <span class="contact-icon" aria-hidden="true">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
               </span>
@@ -2439,7 +2551,7 @@
             <p>Follow Dr. Mahnoor's health awareness, calligraphy, botanical wellness, and welfare work.</p>
 
             <div class="social-grid">
-              <a class="social-link" href="https://www.instagram.com/_zpc__/" target="_blank" rel="noopener">
+              <a class="social-link" href="https://www.instagram.com/_zpc__/" target="_blank" rel="noopener noreferrer">
                 <div>
                   <b>Instagram · Main &amp; ZPC</b>
                   <span>@_zpc__ · 10.6K+ followers</span>
@@ -2447,7 +2559,7 @@
                 <span class="social-arrow" aria-hidden="true">↗</span>
               </a>
 
-              <a class="social-link" href="https://www.youtube.com/@Mahnoorch" target="_blank" rel="noopener">
+              <a class="social-link" href="https://www.youtube.com/@Mahnoorch" target="_blank" rel="noopener noreferrer">
                 <div>
                   <b>YouTube Channel</b>
                   <span>@Mahnoorch · 10.4K+ subscribers</span>
@@ -2455,7 +2567,7 @@
                 <span class="social-arrow" aria-hidden="true">↗</span>
               </a>
 
-              <a class="social-link" href="https://www.instagram.com/sm_ayurveda/" target="_blank" rel="noopener">
+              <a class="social-link" href="https://www.instagram.com/sm_ayurveda/" target="_blank" rel="noopener noreferrer">
                 <div>
                   <b>SM Ayurveda</b>
                   <span>@sm_ayurveda</span>
@@ -2463,7 +2575,7 @@
                 <span class="social-arrow" aria-hidden="true">↗</span>
               </a>
 
-              <a class="social-link" href="https://www.instagram.com/art_nouveau12/" target="_blank" rel="noopener">
+              <a class="social-link" href="https://www.instagram.com/art_nouveau12/" target="_blank" rel="noopener noreferrer">
                 <div>
                   <b>Islamic Calligraphy</b>
                   <span>@art_nouveau12 · 8.5K+ followers</span>
@@ -2471,7 +2583,7 @@
                 <span class="social-arrow" aria-hidden="true">↗</span>
               </a>
 
-              <a class="social-link" href="https://www.instagram.com/zubaida_womens_support_project/" target="_blank" rel="noopener">
+              <a class="social-link" href="https://www.instagram.com/zubaida_womens_support_project/" target="_blank" rel="noopener noreferrer">
                 <div>
                   <b>Welfare &amp; Upliftment</b>
                   <span>@zubaida_womens_support_project</span>
@@ -2479,7 +2591,7 @@
                 <span class="social-arrow" aria-hidden="true">↗</span>
               </a>
 
-              <a class="social-link" href="https://www.tiktok.com/@smayurveda" target="_blank" rel="noopener">
+              <a class="social-link" href="https://www.tiktok.com/@smayurveda" target="_blank" rel="noopener noreferrer">
                 <div>
                   <b>TikTok</b>
                   <span>@smayurveda</span>
@@ -2487,7 +2599,7 @@
                 <span class="social-arrow" aria-hidden="true">↗</span>
               </a>
 
-              <a class="social-link" href="https://www.threads.com/@_zpc__" target="_blank" rel="noopener">
+              <a class="social-link" href="https://www.threads.com/@_zpc__" target="_blank" rel="noopener noreferrer">
                 <div>
                   <b>Threads</b>
                   <span>@_zpc__</span>
@@ -2495,7 +2607,7 @@
                 <span class="social-arrow" aria-hidden="true">↗</span>
               </a>
 
-              <a class="social-link" href="https://www.linkedin.com/in/dr-mahnoor-ali-363b59283" target="_blank" rel="noopener">
+              <a class="social-link" href="https://www.linkedin.com/in/dr-mahnoor-ali-363b59283" target="_blank" rel="noopener noreferrer">
                 <div>
                   <b>LinkedIn</b>
                   <span>Dr. Mahnoor Ali</span>
@@ -2518,17 +2630,22 @@
       </div>
       <div class="footer-meta">
         <span>© <span id="year">2026</span> Dr. Mahnoor. All rights reserved.</span>
-        <a class="navifex-credit" href="https://navifexpro.com" target="_blank" rel="noopener">
+        <a class="navifex-credit" href="https://navifexpro.com" target="_blank" rel="noopener noreferrer">
           Crafted by <strong>Navifex Pro</strong>
         </a>
       </div>
     </div>
   </footer>
 
+  <!-- Back to Top -->
+  <button class="back-to-top" id="backToTop" type="button" aria-label="Back to top">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 15l-6-6-6 6"/></svg>
+  </button>
+
   <!-- Lightbox Modal -->
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image Preview" aria-hidden="true">
-    <button class="lightbox-close" id="lightboxClose" aria-label="Close preview">&times;</button>
-    <img id="lightboxImg" src="" alt="">
+    <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Close preview">&times;</button>
+    <img id="lightboxImg" alt="">
     <div class="lightbox-caption" id="lightboxCaption"></div>
   </div>
 
@@ -2540,23 +2657,52 @@
       var yr = document.getElementById('year');
       if (yr) yr.textContent = new Date().getFullYear();
 
-      // Sticky header shadow
+      // Sticky header shadow + Back to top
       var header = document.getElementById('siteHeader');
+      var topBtn = document.getElementById('backToTop');
       window.addEventListener('scroll', function () {
-        if (header) header.classList.toggle('scrolled', window.scrollY > 12);
+        var y = window.scrollY;
+        if (header) header.classList.toggle('scrolled', y > 12);
+        if (topBtn) topBtn.classList.toggle('show', y > 520);
       }, { passive: true });
+      if (topBtn) {
+        topBtn.addEventListener('click', function () {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
 
-      // Mobile drawer
+      // Scroll-spy active nav link
+      var navAnchors = document.querySelectorAll('.nav-links a[href^="#"], .drawer-nav a[href^="#"]');
+      var trackedSections = document.querySelectorAll('main section[id]');
+      if ('IntersectionObserver' in window && trackedSections.length) {
+        var spy = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              var id = '#' + entry.target.id;
+              navAnchors.forEach(function (a) {
+                a.classList.toggle('active', a.getAttribute('href') === id);
+              });
+            }
+          });
+        }, { rootMargin: '-32% 0px -58% 0px', threshold: 0 });
+        trackedSections.forEach(function (sec) { spy.observe(sec); });
+      }
+
+      // Mobile drawer with focus restoration
       var toggle = document.getElementById('menuToggle');
       var drawer = document.getElementById('mobileDrawer');
       var closeBtn = document.getElementById('drawerClose');
+      var lastDrawerFocus = null;
 
       function setDrawer(open) {
         if (!drawer || !toggle) return;
+        if (open) lastDrawerFocus = document.activeElement;
         drawer.classList.toggle('open', open);
         drawer.setAttribute('aria-hidden', String(!open));
         toggle.setAttribute('aria-expanded', String(open));
         document.body.style.overflow = open ? 'hidden' : '';
+        if (open && closeBtn) closeBtn.focus();
+        else if (!open && lastDrawerFocus && typeof lastDrawerFocus.focus === 'function') lastDrawerFocus.focus();
       }
 
       if (toggle) toggle.addEventListener('click', function () { setDrawer(true); });
@@ -2570,31 +2716,37 @@
         });
       }
 
-      // Lightbox
+      // Lightbox with focus restoration and clean empty state
       var lb = document.getElementById('lightbox');
       var lbImg = document.getElementById('lightboxImg');
       var lbCap = document.getElementById('lightboxCaption');
       var lbClose = document.getElementById('lightboxClose');
+      var lastLbFocus = null;
 
       function closeLightbox() {
-        if (!lb) return;
+        if (!lb || !lb.classList.contains('open')) return;
         lb.classList.remove('open');
         lb.setAttribute('aria-hidden', 'true');
         document.body.style.overflow = '';
+        if (lbImg) lbImg.removeAttribute('src');
+        if (lastLbFocus && typeof lastLbFocus.focus === 'function') lastLbFocus.focus();
       }
 
       document.querySelectorAll('[data-lightbox]').forEach(function (el) {
         el.setAttribute('tabindex', '0');
         el.setAttribute('role', 'button');
+        var cap = el.getAttribute('data-caption') || 'Preview image';
+        el.setAttribute('aria-label', 'Enlarge: ' + cap);
         var openFn = function () {
           if (!lb || !lbImg) return;
+          lastLbFocus = el;
           lbImg.src = el.getAttribute('data-lightbox');
-          var cap = el.getAttribute('data-caption') || '';
           lbImg.alt = cap;
           if (lbCap) lbCap.textContent = cap;
           lb.classList.add('open');
           lb.setAttribute('aria-hidden', 'false');
           document.body.style.overflow = 'hidden';
+          if (lbClose) lbClose.focus();
         };
         el.addEventListener('click', openFn);
         el.addEventListener('keydown', function (e) {
