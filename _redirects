@@ -1,3 +1,5 @@
+# Birthday page: serve the short link without a redirect hop
+/hbdapi /hbdapi/ 200
 /referral/:id /?ref=:id 302
 /chat / 200
 /industries/restaurant https://templates.navifexpro.com/restaurant/ 301
